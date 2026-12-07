@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The OS Study Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF8F5;--ink:#1E1E1E;--terra:#D95D39;--forest:#2D6A4F;--mustard:#F4A261;--terra-s:#F9E0D7;--forest-s:#DCEDE3;--mustard-s:#FDEBD6;--card:#FFFEFB;--mute:#5E5A53;--serif:'Newsreader',Georgia,'Times New Roman',serif;--sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--sh:4px 4px 0 #1E1E1E;--bd:1.5px solid #1E1E1E}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper) radial-gradient(rgba(30,30,30,.17) 1px,transparent 1.3px) 0 0/22px 22px;font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,34px)}
+h3{font-size:22px}
+p{margin:0 0 10px}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--mustard-s);border:1px solid rgba(30,30,30,.25);padding:1px 5px;border-radius:3px}
+.app{display:grid;grid-template-columns:292px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px 30px;border-right:var(--bd);background:var(--paper)}
+.brand{display:block;text-decoration:none;margin-bottom:18px}
+.brand-k{display:inline-block;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--mustard);border:var(--bd);padding:2px 9px;transform:rotate(-2deg);margin-bottom:8px}
+.brand-t{display:block;font:700 30px/1.05 var(--serif)}
+.ovr{margin:0 0 20px}.ovr-l{display:flex;justify-content:space-between;gap:8px;font:600 12px var(--mono);margin-bottom:6px}
+.bar{height:10px;border:var(--bd);background:#fff;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--forest);transition:width .5s}
+.bar.sm{height:7px;border-width:1px;margin-top:5px}
+.nav-i{display:flex;gap:11px;align-items:center;text-decoration:none;border:var(--bd);background:var(--card);padding:9px 11px;margin-bottom:10px;border-radius:5px;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.nav-i:hover{background:var(--mustard-s)}
+.nav-i:active{transform:translate(3px,3px);box-shadow:none}
+.nav-i.on{background:var(--terra);color:#fff}
+.nav-i.on .bar{background:var(--terra-s)}
+.nav-i.soon{border-style:dashed;box-shadow:none;background:transparent;opacity:.72}
+.ni-n{flex:none;width:28px;height:28px;border:var(--bd);border-radius:50%;display:grid;place-items:center;font:700 14px var(--serif);background:#fff;color:var(--ink)}
+.ni-b{flex:1;min-width:0}
+.ni-t{display:block;font:700 14px/1.25 var(--sans)}
+.ni-s{display:block;font:500 11px var(--mono);color:var(--mute)}
+.nav-i.on .ni-s{color:#fff;opacity:.85}
+.side-note{font:500 11px/1.5 var(--mono);color:var(--mute);border-top:1px dashed rgba(30,30,30,.35);padding-top:12px;margin-top:6px}
+.main{padding:40px clamp(18px,4vw,60px) 100px;max-width:1060px;width:100%}
+.kicker{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:6px}
+.lead{font:500 italic 20px/1.5 var(--serif);color:#34312c;max-width:64ch;margin:12px 0 0}
+.topics{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 0}
+.chip{font:600 11px var(--mono);border:1px solid rgba(30,30,30,.35);background:var(--card);padding:3px 9px;border-radius:99px}
+.lesson-status{display:inline-flex;align-items:center;gap:7px;font:600 12px var(--mono);margin-top:16px;padding:4px 10px;border:1px solid rgba(30,30,30,.3);border-radius:4px;background:#fff}
+.lesson-status.ok{background:var(--forest-s);border-color:var(--forest)}
+.sec{margin-top:38px}
+.sec h2{font-size:clamp(23px,2.6vw,29px);margin-bottom:12px;padding-bottom:7px;border-bottom:1.5px solid rgba(30,30,30,.2)}
+.sec p{max-width:74ch}
+.sec ul,.sec ol{max-width:74ch;margin:0 0 12px;padding-left:22px}
+.sec li{margin:4px 0}
+.callout{border:var(--bd);border-left-width:7px;background:var(--card);padding:12px 15px;margin:16px 0;box-shadow:3px 3px 0 rgba(30,30,30,.14)}
+.callout b{font-family:var(--mono);font-size:.82em;text-transform:uppercase;letter-spacing:.08em}
+.callout.tip{border-left-color:var(--forest);background:var(--forest-s)}
+.callout.warn{border-left-color:var(--terra);background:var(--terra-s)}
+.acts-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:44px}
+.acts-head h2{font-size:clamp(23px,2.6vw,29px)}
+.act{border:var(--bd);background:var(--card);border-radius:6px;box-shadow:var(--sh);margin:18px 0 26px;overflow:hidden}
+.act-h{display:flex;gap:13px;align-items:flex-start;padding:15px 17px;border-bottom:1.5px solid rgba(30,30,30,.18);background:linear-gradient(0deg,rgba(244,162,97,.12),rgba(244,162,97,.12))}
+.act-n{flex:none;width:30px;height:30px;border:var(--bd);border-radius:50%;display:grid;place-items:center;font:700 14px var(--serif);background:#fff}
+.act-t{flex:1;min-width:0}
+.act-t h3{font-size:19px;margin:1px 0 2px}
+.act-d{font-size:13.5px;color:var(--mute);margin:0}
+.pill{flex:none;font:700 10px var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(30,30,30,.4);border-radius:99px;padding:3px 9px;background:#fff;white-space:nowrap}
+.pill.ok{background:var(--forest);border-color:var(--forest);color:#fff}
+.lab{padding:18px 17px 20px}
+.btn{font:700 13px var(--sans);border:var(--bd);background:var(--mustard);color:var(--ink);padding:8px 14px;border-radius:5px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:hover{filter:brightness(1.04)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn.ghost{background:#fff}
+.btn.forest{background:var(--forest);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--ink)}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.slider{display:block;margin:10px 0 4px;font:600 12px var(--mono)}
+.slider .sl-t{display:block;margin-bottom:5px}
+.slider input[type=range]{width:100%;max-width:520px;accent-color:var(--terra);vertical-align:middle}
+.slider .val{display:inline-block;min-width:2.2em;text-align:center;border:1px solid rgba(30,30,30,.35);border-radius:3px;padding:1px 5px;margin-left:7px;background:#fff}
+.seg{display:inline-flex;flex-wrap:wrap;border:var(--bd);border-radius:5px;overflow:hidden;margin:6px 0 12px;background:#fff}
+.seg-b{font:700 12px var(--mono);border:0;border-right:1px solid rgba(30,30,30,.35);background:#fff;padding:7px 12px;cursor:pointer}
+.seg-b:last-child{border-right:0}
+.seg-b.on{background:var(--terra);color:#fff}
+.panel{border:1.5px solid rgba(30,30,30,.3);background:#fff;padding:14px;border-radius:5px;margin:12px 0 0;font-size:14.5px;line-height:1.55}
+.ladder{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0 14px}
+.lad{font:700 12px var(--sans);border:var(--bd);background:#fff;padding:6px 9px;border-radius:4px;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lad:hover{background:var(--mustard-s)}
+.lad.on{background:var(--terra);color:#fff}
+.mini{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:9px;margin-top:9px;font:600 11px var(--mono)}
+.mini .bar.sm{margin:0}
+.cnt{font:500 11.5px var(--mono);color:var(--mute)}
+.bitbox{border:var(--bd);border-radius:6px;padding:16px;text-align:center;margin:12px 0;transition:background .25s}
+.bitbox .mb{display:block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.bitbox .mn{display:block;font:700 24px var(--serif);margin-top:3px}
+.bitbox.user{background:var(--forest-s);border-color:var(--forest)}
+.bitbox.kern{background:var(--terra-s);border-color:var(--terra)}
+.log{border:1.5px solid rgba(30,30,30,.3);background:#fff;border-radius:5px;padding:10px 12px;margin-top:12px;max-height:260px;overflow:auto;font-size:14px}
+.lg{padding:5px 0;border-bottom:1px dashed rgba(30,30,30,.15);animation:fade .25s ease}
+.lg:last-child{border-bottom:0}
+.lg.t{color:#A33A1F;font-weight:600}
+.lg.ok{color:var(--forest);font-weight:600}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.msg{font-size:14px;border-left:4px solid var(--mustard);background:var(--mustard-s);padding:9px 12px;border-radius:3px;margin:12px 0 0}
+.msg.good{border-left-color:var(--forest);background:var(--forest-s)}
+.muted{color:var(--mute);font-size:13px}
+.regs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.reg{min-width:74px;border:var(--bd);background:#fff;border-radius:4px;padding:7px 9px;text-align:center;font:700 14px var(--mono)}
+.reg small{display:block;font:500 9.5px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.reg.full{background:var(--mustard-s);border-color:var(--terra)}
+.memtable{border:1.5px dashed rgba(30,30,30,.45);background:#fff;padding:10px 12px;border-radius:4px;font:600 13px var(--mono);margin:10px 0;overflow:auto}
+.zone{border:var(--bd);border-radius:6px;margin:10px 0;background:#fff;overflow:hidden}
+.zone-t{font:700 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;background:var(--mustard-s);padding:5px 10px;border-bottom:1px solid rgba(30,30,30,.3)}
+.zone-p{display:flex;flex-wrap:wrap;gap:8px;padding:10px}
+.comp{border:1.5px solid rgba(30,30,30,.4);background:var(--card);border-radius:4px;padding:7px 10px;font:600 12px var(--mono);cursor:pointer;transition:background .15s}
+.comp:hover{background:var(--mustard-s)}
+.comp.crashed{background:var(--terra);color:#fff;border-color:#8E2F14}
+.comp.risk{background:var(--mustard-s);border-color:var(--terra)}
+.comp.safe{background:var(--forest-s);border-color:var(--forest)}
+.lane-row{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;margin:8px 0}
+.lane-row>b{font-size:11px;text-align:right;color:var(--mute)}
+.lane{display:flex;min-height:34px;border:var(--bd);border-radius:4px;overflow:hidden;background:#fff}
+.blk{display:flex;align-items:center;justify-content:center;font:700 10.5px var(--mono);padding:2px 4px;overflow:hidden;white-space:nowrap;border-right:1px solid rgba(30,30,30,.35);min-width:0}
+.blk:last-child{border-right:0}
+.blk.busy{background:var(--terra);color:#fff}
+.blk.free{background:var(--forest-s);color:#1D4A37}
+.blk.dev{background:var(--mustard-s);color:#6B4315}
+.jobs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.job{border:var(--bd);background:#fff;border-radius:4px;padding:8px 12px;font:700 13px var(--mono)}
+.job b{color:var(--terra)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:20px;border-top:1.5px solid rgba(30,30,30,.2)}
+.pager a{text-decoration:none;font:700 13px var(--sans);border:var(--bd);background:#fff;padding:9px 14px;border-radius:5px;box-shadow:3px 3px 0 var(--ink)}
+.pager a:hover{background:var(--mustard-s)}
+.pager span{opacity:.35;border-style:dashed;box-shadow:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:50;background:var(--ink);color:#fff;font:600 13px var(--sans);padding:10px 18px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.soon-page{max-width:62ch;margin-top:8vh}
+.soon-page h1{font-size:clamp(30px,4.5vw,44px)}
+@media (max-width:900px){
+ .app{grid-template-columns:1fr}
+ .side{position:static;height:auto;border-right:0;border-bottom:var(--bd);padding:20px 16px 16px}
+ .brand{margin-bottom:14px}
+ .ovr{margin-bottom:14px}
+ #nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+ .nav-i{margin:0}
+ .main{padding:28px 16px 80px}
+ .lane-row{grid-template-columns:64px 1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side">
+  <a class="brand" href="#/lesson/1">
+   <span class="brand-k">CSOPESY</span>
+   <span class="brand-t">The OS Study Workbook</span>
+  </a>
+  <div class="ovr">
+   <div class="ovr-l"><span>Overall progress</span><span id="ovrTxt">0 / 0</span></div>
+   <div class="bar"><i id="ovrBar" style="width:0%"></i></div>
+  </div>
+  <nav id="nav" aria-label="Lessons"></nav>
+  <p class="side-note">All 9 lessons are live. Progress is saved in this browser.</p>
+  <button class="btn ghost" id="resetBtn" type="button" style="margin-top:10px;font-size:11px;padding:5px 9px;box-shadow:2px 2px 0 var(--ink)">Reset progress</button>
+ </aside>
+ <main class="main" id="main"></main>
+</div>
+<script>
+window.MathJax={
+ tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},
+ options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script>
+/* ================= FRAMEWORK ================= */
+const $=(s,r=document)=>r.querySelector(s);
+function h(t,a,...k){const e=document.createElement(t);for(const n in a||{}){const v=a[n];if(v==null||v===false)continue;if(n==='class')e.className=v;else if(n==='html')e.innerHTML=v;else if(n.slice(0,2)==='on')e.addEventListener(n.slice(2),v);else e.setAttribute(n,v===true?'':v);}
+ k.flat(9).forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c));});return e;}
+const NS='http://www.w3.org/2000/svg';
+function sv(t,a,...k){const e=document.createElementNS(NS,t);for(const n in a||{}){if(a[n]==null)continue;if(n.slice(0,2)==='on')e.addEventListener(n.slice(2),a[n]);else e.setAttribute(n,a[n]);}
+ k.flat(9).forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c));});return e;}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- lesson registry ---------- */
+const META=[
+ {id:1,title:'Introduction',sub:'What an OS is, interrupts, storage, protection',topics:['What operating systems do','Interrupts & DMA','Storage hierarchy','Kernel vs user mode','Resource management']},
+ {id:2,title:'Operating System Structure',sub:'Services, system calls, linkers, kernel designs',topics:['OS services','System calls & APIs','Linkers and loaders','Monolithic, layered, microkernel','Booting & debugging']},
+ {id:3,title:'I/O and Display Interfaces',sub:'Polling, interrupts, DMA, blocking vs async',topics:['Buses & controllers','Polling vs interrupts vs DMA','Blocking / non-blocking / async','Kernel I/O subsystem','Life of a read request']},
+ {id:4,title:'Processes',sub:'States, PCB, scheduling queues, IPC',topics:['Process memory layout','Process states & PCB','Context switch','fork() & termination','Shared memory vs message passing']},
+ {id:5,title:'Threads',sub:'Multithreading, Amdahl’s law, models',topics:['Threads vs processes','Amdahl’s Law','Many-to-one / one-to-one / many-to-many','Thread pools & implicit threading','Threading issues']},
+ {id:6,title:'CPU Scheduling',sub:'FCFS, SJF, RR, priority, MLFQ',topics:['CPU–I/O burst cycle','FCFS & SJF waiting times','Exponential averaging','Round Robin & priority','Multilevel feedback queues']},
+ {id:7,title:'Main Memory',sub:'Address binding, paging, TLB, page tables',topics:['Base & limit registers','Logical vs physical addresses','First/best/worst fit','Paging & the TLB','Hierarchical, hashed, inverted tables']},
+ {id:8,title:'Virtual Memory',sub:'Demand paging, page replacement, thrashing',topics:['Demand paging & page faults','Effective access time','Copy-on-write','FIFO / LRU / OPT','Thrashing & working sets']},
+ {id:9,title:'Synchronization Tools',sub:'Race conditions, mutexes, semaphores, monitors',topics:['Critical-section problem','Peterson’s solution','Mutex locks & spinlocks','Semaphores','Classic problems & monitors']}
+];
+const LIVE_LESSONS=9;
+const LESSONS={};
+function registerLesson(d){LESSONS[d.id]=d;}
+
+/* ---------- progress ---------- */
+let P={};try{P=JSON.parse(localStorage.getItem('os_workbook_v1')||'{}');}catch(e){}
+const save=()=>{try{localStorage.setItem('os_workbook_v1',JSON.stringify(P));}catch(e){}};
+const isDone=(id,k)=>!!(P[id]&&P[id][k]);
+function countDone(id){const L=LESSONS[id];if(!L)return[0,0];return[L.acts.filter(a=>isDone(id,a.key)).length,L.acts.length];}
+function toast(t){const e=h('div',{class:'toast'},t);document.body.append(e);setTimeout(()=>e.remove(),1900);}
+function markDone(id,k){if(isDone(id,k))return false;(P[id]=P[id]||{})[k]=true;save();return true;}
+
+/* ---------- small UI helpers ---------- */
+function Slider(label,min,max,val,cb){
+ const out=h('span',{class:'val'},val);
+ const inp=h('input',{type:'range',min,max,value:val,'aria-label':label,oninput:()=>{out.textContent=inp.value;cb(+inp.value);}});
+ const el=h('label',{class:'slider'},h('span',{class:'sl-t'},label),inp,out);
+ return {el,inp,get:()=>+inp.value};
+}
+function Seg(items,active,cb){
+ const el=h('div',{class:'seg',role:'group'});
+ const btns=items.map(([v,t])=>h('button',{class:'seg-b'+(v===active?' on':''),type:'button',onclick:ev=>{btns.forEach(x=>x.classList.remove('on'));ev.currentTarget.classList.add('on');cb(v);}},t));
+ el.append(...btns);
+ return {el,btns};
+}
+
+/* ---------- progress rendering ---------- */
+function totalActs(){return Object.values(LESSONS).reduce((s,l)=>s+l.acts.length,0);}
+function totalDone(){return Object.values(LESSONS).reduce((s,l)=>s+countDone(l.id)[0],0);}
+function updateProgress(){
+ const all=totalActs(),done=totalDone();
+ const txt=$('#ovrTxt'),bar=$('#ovrBar');
+ if(txt)txt.textContent=`${done} / ${all}`;
+ if(bar)bar.style.width=(all?done/all*100:0)+'%';
+ Object.keys(LESSONS).forEach(id=>{
+  const [d,t]=countDone(+id);const nav=$(`.nav-i[data-id="${id}"]`);
+  if(nav){const s=nav.querySelector('.ni-s'),b=nav.querySelector('.bar i');if(s)s.textContent=`${d} / ${t} labs`;if(b)b.style.width=(t?d/t*100:0)+'%';}
+ });
+ document.querySelectorAll('.lesson-status[data-id]').forEach(el=>{
+  const [d,t]=countDone(+el.dataset.id);el.textContent=d===t&&t?`✓ All ${t} labs complete`:`${d} of ${t} labs complete`;el.classList.toggle('ok',d===t&&t>0);
+ });
+}
+
+/* ---------- routing / shell ---------- */
+function renderNav(){
+ const nav=$('#nav');nav.replaceChildren(...META.map(m=>{
+  const live=m.id<=LIVE_LESSONS;
+  const [d,t]=live?countDone(m.id):[0,0];
+  const title=(LESSONS[m.id]&&LESSONS[m.id].title)||m.title;
+  if(!live)return h('div',{class:'nav-i soon','aria-disabled':'true'},
+   h('span',{class:'ni-n'},m.id),h('span',{class:'ni-b'},h('span',{class:'ni-t'},title),h('span',{class:'ni-s'},'coming soon')));
+  return h('a',{class:'nav-i',href:`#/lesson/${m.id}`,'data-id':m.id},
+   h('span',{class:'ni-n'},m.id),
+   h('span',{class:'ni-b'},h('span',{class:'ni-t'},title),h('span',{class:'ni-s'},`${d} / ${t} labs`),h('div',{class:'bar sm'},h('i',{style:`width:${t?d/t*100:0}%`}))));
+ }));
+}
+function setActiveNav(id){document.querySelectorAll('.nav-i').forEach(a=>a.classList.toggle('on',+a.dataset.id===id));}
+
+function activityCard(lesson,a,i){
+ const doneNow=isDone(lesson.id,a.key);
+ const pill=h('span',{class:'pill'+(doneNow?' ok':'')},doneNow?'✓ done':'to do');
+ const body=h('div',{class:'lab'});
+ const finish=()=>{
+  const fresh=markDone(lesson.id,a.key);
+  pill.textContent='✓ done';pill.classList.add('ok');
+  if(fresh)toast('Lab complete — progress saved.');
+  updateProgress();
+ };
+ body.append(a.lab(finish));
+ return h('section',{class:'act'},
+  h('div',{class:'act-h'},h('span',{class:'act-n'},i+1),h('div',{class:'act-t'},h('h3',null,a.title),h('p',{class:'act-d'},a.desc)),pill),
+  body);
+}
+
+let mathTries=0;
+function typesetMath(){
+ if(window.MathJax&&MathJax.typesetPromise){mathTries=0;MathJax.typesetPromise().catch(()=>{});}
+ else if(mathTries++<40){setTimeout(typesetMath,250);}
+}
+
+function renderLesson(id){
+ setActiveNav(id);
+ const main=$('#main');
+ const d=LESSONS[id];
+ if(!d){
+  const m=META.find(x=>x.id===id)||{title:'Lesson',sub:''};
+  main.replaceChildren(h('div',{class:'soon-page'},
+   h('div',{class:'kicker'},`Lesson ${String(id).padStart(2,'0')}`),
+   h('h1',null,m.title),
+   h('p',{class:'lead'},m.sub),
+   h('div',{class:'callout warn'},h('b',null,'Coming soon'),h('p',{style:'margin:6px 0 0'},'This lesson is not part of the current build. Lessons 1–3 are complete and playable.')),
+   h('p',{style:'margin-top:18px'},h('a',{href:'#/lesson/1'},'← Back to Lesson 1'))));
+  window.scrollTo({top:0});return;
+ }
+ const [dn,tt]=countDone(id);
+ main.replaceChildren(
+  h('div',{class:'kicker'},`Lesson ${String(id).padStart(2,'0')} · CSOPESY`),
+  h('h1',null,d.title),
+  h('p',{class:'lead'},d.sub),
+  h('div',{class:'topics'},d.topics.map(t=>h('span',{class:'chip'},t))),
+  h('div',{class:'lesson-status'+(dn===tt&&tt?' ok':''),'data-id':id},dn===tt&&tt?`✓ All ${tt} labs complete`:`${dn} of ${tt} labs complete`),
+  ...d.sections.map(s=>h('section',{class:'sec'},
+   h('h2',null,s.h),
+   ...(s.p||[]).map(p=>h('p',{html:p})),
+   s.list?h('ul',null,s.list.map(li=>h('li',{html:li}))):null,
+   s.callout?h('div',{class:'callout '+(s.callout.kind||'tip')},h('b',null,s.callout.label),h('p',{style:'margin:6px 0 0',html:s.callout.text})):null)),
+  h('div',{class:'acts-head'},h('h2',null,'Hands-on labs'),h('span',{class:'muted'},'Finish a lab to tick it off')),
+  ...d.acts.map((a,i)=>activityCard(d,a,i)),
+  pager(id)
+ );
+ updateProgress();
+ typesetMath();
+ window.scrollTo({top:0});
+}
+function pager(id){
+ const prev=LESSONS[id-1],next=LESSONS[id+1];
+ return h('nav',{class:'pager','aria-label':'Lesson navigation'},
+  prev?h('a',{href:`#/lesson/${id-1}`},`← Lesson ${id-1}: ${prev.title}`):h('span',null,'← Start'),
+  next?h('a',{href:`#/lesson/${id+1}`},`Lesson ${id+1}: ${next.title} →`):h('span',null,'End of current build'));
+}
+
+function route(){
+ const m=(location.hash||'').match(/#\/lesson\/(\d+)/);
+ const id=m?+m[1]:1;
+ renderLesson(id);
+}
+function start(){
+ renderNav();
+ const rb=$('#resetBtn');
+ if(rb)rb.addEventListener('click',()=>{
+  if(!confirm('Reset all saved lab progress?'))return;
+  P={};save();toast('Progress reset.');route();updateProgress();
+ });
+ window.addEventListener('hashchange',route);
+ route();
+}
+/* ================= LESSON 1 : INTRODUCTION ================= */
+const LAD=[
+ {n:'Registers',tier:'Primary storage',vol:true,an:'The pencil in your hand',spd:'well under a nanosecond',sz:'a few hundred bytes',d:'Tiny storage inside the CPU itself. The CPU works directly on these.'},
+ {n:'Cache',tier:'Primary storage',vol:true,an:'Sticky notes on your monitor',spd:'a few nanoseconds',sz:'KBs to a few MBs',d:'Small, super-fast memory next to the CPU that keeps copies of what you used lately. It speeds things up without the OS lifting a finger.'},
+ {n:'Main memory (RAM)',tier:'Primary storage',vol:true,an:'Books open on your desk',spd:'about 100 nanoseconds',sz:'GBs',d:'The only big storage the CPU can read directly. It is volatile: when the power goes off, everything in it vanishes.'},
+ {n:'Nonvolatile memory (NVM)',tier:'Secondary storage',vol:false,an:'The bookshelf in your room',spd:'tens of microseconds',sz:'hundreds of GBs',d:'Flash/SSD-style storage. It remembers your stuff even with the power off.'},
+ {n:'Hard-disk drives',tier:'Secondary storage',vol:false,an:'The library down the street',spd:'several milliseconds',sz:'terabytes',d:'Spinning platters: big and cheap, but you wait while the arm moves to the right spot.'},
+ {n:'Optical disk',tier:'Tertiary storage',vol:false,an:'A box in the attic',spd:'slower than a hard disk',sz:'a few GBs per disc',d:'CDs/DVDs. Fine for archives and sharing, painful for everyday work.'},
+ {n:'Magnetic tapes',tier:'Tertiary storage',vol:false,an:'A warehouse across town',spd:'seconds or more to find your data',sz:'terabytes per tape',d:'The biggest, cheapest, slowest shelf. Used for backups and archives.'}];
+
+function ladderLab(done){const seen=new Set();const info=h('div',{class:'panel'});
+ const sl=h('input',{type:'range',min:0,max:6,value:2,'aria-label':'distance from CPU',oninput:()=>sel(+sl.value)});
+ const btns=LAD.map((L,i)=>h('button',{class:'lad',style:`width:${46+i*9}%`,onclick:()=>{sl.value=i;sel(i);}},L.n));
+ function sel(i){btns.forEach((b,j)=>b.classList.toggle('on',i===j));const L=LAD[i];seen.add(i);
+  info.innerHTML=`<b>${L.n}</b> · ${L.tier} · <b>${L.vol?'volatile (forgets at power-off)':'nonvolatile (remembers)'}</b><br>Like: <i>${L.an}</i>. ${L.d}
+  <div class="mini"><span>Speed</span><div class="bar sm"><i style="width:${(7-i)/7*100}%"></i></div></div>
+  <div class="mini"><span>Capacity</span><div class="bar sm"><i style="width:${(i+1)/7*100}%"></i></div></div>
+  <div class="cnt" style="margin-top:8px">Ballpark only — real numbers vary by hardware. Typical access: ${L.spd}; typical size: ${L.sz}.</div>`;
+  if(seen.size>=5)done();}
+ sel(2);
+ return h('div',null,h('div',{class:'ladder'},btns),h('label',{class:'mono'},'← close to the CPU     ·     far from the CPU →',sl),info);}
+
+function modesLab(done){let mode=1,didSys=false,didPriv=false,busy=false;
+ const bit=h('div'),log=h('div',{class:'log'});
+ const paint=()=>{bit.className='bitbox '+(mode?'user':'kern');bit.innerHTML=`<span class="mb">mode bit = ${mode}</span><span class="mn">${mode?'USER MODE':'KERNEL MODE'}</span>`;};
+ const say=(t,c)=>log.prepend(h('div',{class:'lg '+(c||''),html:t}));
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const chk=()=>{if(didSys&&didPriv)done();};
+ async function sys(){if(busy)return;busy=true;say('Your program asks: <code>read(file)</code>. That needs the disk, which is off-limits to you.');await wait(700);
+  mode=0;paint();say('<b>Trap!</b> The hardware flips the mode bit to 0 and jumps into the kernel.','t');await wait(900);
+  say('The kernel checks your request is legal and talks to the disk for you.');await wait(900);
+  say('The driver moves the data into your buffer, then the kernel executes a return-from-trap.');await wait(800);
+  mode=1;paint();say('The mode bit flips back to 1 and your program continues — with the data.','ok');
+  didSys=true;busy=false;chk();}
+ async function priv(){if(busy)return;busy=true;say('You try to execute <code>disable interrupts</code> directly in user mode.');await wait(750);
+  mode=0;paint();say('<b>Privileged-instruction trap!</b> The CPU refuses to run it and switches to the kernel.','t');await wait(900);
+  say('The kernel sees an illegal privileged instruction and terminates your process.','t');await wait(900);
+  mode=1;paint();say('The OS starts a fresh process in user mode. Lesson: only the kernel may touch privileged instructions.','ok');
+  didPriv=true;busy=false;chk();}
+ paint();
+ const btnSys=h('button',{class:'btn',type:'button',onclick:sys},'Make a system call (read)');
+ const btnPriv=h('button',{class:'btn ghost',type:'button',onclick:priv},'Try a privileged instruction');
+ return h('div',null,bit,h('div',{class:'btnrow'},btnSys,btnPriv),log,
+  h('p',{class:'muted'},'Do both to finish the lab.'));}
+
+/* ---------- lesson definition ---------- */
+registerLesson({
+ id:1,title:'Introduction',sub:'What an operating system is, how it talks to hardware, where data lives, and how the CPU is protected from your code.',
+ topics:['What operating systems do','Interrupts & DMA','Storage hierarchy','Kernel vs user mode','Resource management'],
+ sections:[
+  {h:'What an operating system does',
+   p:['An <b>operating system (OS)</b> is the software layer between your programs and the hardware. It plays two roles at once: a <b>resource allocator</b> (it decides who gets the CPU, memory, disk, and devices) and a <b>control program</b> (it stops programs from doing anything dangerous).',
+      'The part that always runs with full hardware privileges is the <b>kernel</b>. Everything else — shells, compilers, games, browsers — is a normal program running on top. In this course, “OS” usually means the kernel plus the core system programs that come with it.'],
+   list:['<b>Convenience:</b> hide messy hardware behind clean system calls such as <code>read()</code> and <code>write()</code>.','<b>Efficiency:</b> share one machine among many programs and users.','<b>Protection:</b> one buggy program must not corrupt another program or the kernel.']},
+  {h:'Interrupts and DMA',
+   p:['The CPU is fast; devices are slow. Instead of sitting in a loop asking “are you done yet?”, the CPU lets the device <b>interrupt</b> it. An interrupt pauses the current program, saves its state, and jumps to a handler through the <b>interrupt vector</b>.',
+      'A <b>trap</b> (or software interrupt) is the same mechanism triggered on purpose by a program — that is how a system call enters the kernel. <b>Direct memory access (DMA)</b> goes further: a controller moves a whole block between device and memory while the CPU keeps working, then interrupts once when the transfer is finished.'],
+   callout:{kind:'tip',label:'Exam trap',text:'An interrupt is <i>asynchronous</i> (it can arrive at any instruction); a trap is <i>synchronous</i> (caused by the current instruction). Both use the same save-state → handler → return path.'}},
+  {h:'The storage hierarchy',
+   p:['Storage is arranged in layers. Going down, each layer is cheaper per byte, larger, and slower. Going up, each layer is smaller, faster, and more expensive. The CPU can only directly load and store <b>main memory</b>; everything else must first be copied into RAM.',
+      '<b>Caching</b> works because programs reuse data: keep a small copy close to the CPU and most accesses never touch the slow layer. The OS and hardware both do this — CPU cache, the page cache in RAM, and disk buffers are all the same idea.',
+      '<b>Volatile</b> storage loses its contents at power-off (registers, cache, RAM). <b>Nonvolatile</b> storage keeps them (SSD, hard disk, tape).'],
+   callout:{kind:'warn',label:'Common mistake',text:'“The CPU reads a file from disk.” It does not. The file is copied into main memory first, and only then can the CPU work on it.'}},
+  {h:'Kernel mode vs user mode',
+   p:['Hardware provides a <b>mode bit</b>. When it is 1 the CPU runs user code with a limited instruction set; when it is 0 the CPU runs kernel code and may execute <b>privileged instructions</b> (disable interrupts, change page tables, talk directly to devices).',
+      'To ask for a service, a user program executes a <b>system call</b>: a special trap instruction that switches to kernel mode at a fixed, safe entry point. The kernel validates the request, performs it, and returns. A user program can never simply “become” the kernel — that boundary is what keeps the machine stable and secure.',
+      'This dual-mode design is the foundation for protection. Without it, any program could overwrite the OS or another process’s memory.'],
+   callout:{kind:'tip',label:'Remember',text:'The mode bit lives in hardware, not in software. The trap instruction is the controlled door between user mode and kernel mode.'}},
+  {h:'Managing resources',
+   p:['The OS schedules the CPU, allocates memory, orders disk requests, and arbitrates access to devices. Because many programs want the same resources, the OS also enforces <b>protection</b> (who may access what) and <b>security</b> (authentication and permissions).',
+      'Keep the two questions separate: <i>efficiency</i> asks “are we using the hardware well?”, while <i>protection</i> asks “is anyone using it in a way they should not?” A good OS answer must satisfy both.']}
+ ],
+ acts:[
+  {key:'ladder',title:'Climb the storage ladder',desc:'Slide from registers to tape and compare speed, capacity, volatility, and everyday analogies.',lab:ladderLab},
+  {key:'modes',title:'User mode vs kernel mode',desc:'Make a system call and try a privileged instruction to see the mode bit and the trap mechanism in action.',lab:modesLab}
+ ]
+});
+/* ================= LESSON 2 : OS STRUCTURE ================= */
+function paramsLab(done){const seen={lo:false,hi:false};const out=h('div');const R=4;
+ const sl=h('input',{type:'range',min:1,max:8,value:2,oninput:draw});
+ function draw(){const n=+sl.value;if(n<=R)seen.lo=true;else seen.hi=true;
+  const regs=Array.from({length:R},(_,i)=>{let v='';if(n<=R&&i<n)v='p'+(i+1);if(n>R&&i===0)v='&amp;X';return h('div',{class:'reg'+(v?' full':''),html:`<small>register ${i+1}</small>${v}`});});
+  const kids=[h('div',{class:'regs'},regs)];
+  if(n<=R)kids.push(h('p',{class:'msg good'},'Everything fits in registers: the fastest, simplest way.'));
+  else{kids.push(h('div',{class:'memtable',html:`<b>table X in memory</b><br>${Array.from({length:n},(_,i)=>'p'+(i+1)).join(' | ')}`}));
+   kids.push(h('p',{class:'msg'},`Too many for ${R} registers! Pack the ${n} values into a table in memory and pass just its address (X) in one register. The third option: the program pushes them onto the stack.`));}
+  out.replaceChildren(...kids);if(seen.lo&&seen.hi)done();}
+ draw();return h('div',null,h('label',{class:'mono'},'How many values does the system call need?',sl),h('p',{class:'muted'},'Pretend our CPU has only 4 spare registers (real CPUs differ).'),out);}
+
+const STRUCTS=[
+ {k:'Monolithic',desc:'Everything in the kernel lives in one big program sharing one address space (early UNIX, Linux). Efficient, but hard to manage and extend.',
+  zones:[{t:'User space',p:[['apps','Your apps']]},{t:'ONE big kernel program',p:[['sch','Scheduler'],['fs','File system'],['net','Networking'],['drv','Device drivers']]}],
+  crash:{crash:['drv'],risk:['sch','fs','net','apps']},msg:'All parts share one address space, so one broken driver can drag the whole kernel (and every app) down.'},
+ {k:'Layered',desc:'The OS is cut into layers; each layer only uses the layers below it. Debugging is simpler, but passing through layers costs speed.',
+  zones:[{t:'Layer 4',p:[['l4','User programs']]},{t:'Layer 3',p:[['l3','File system']]},{t:'Layer 2',p:[['l2','Memory management']]},{t:'Layer 1',p:[['l1','Device drivers']]},{t:'Layer 0',p:[['l0','Hardware']]}],
+  crash:{crash:['l1'],risk:['l2','l3','l4']},msg:'Every layer above relies on the one below, so the damage climbs upward. The upside: you know exactly which layer to test first.'},
+ {k:'Microkernel',desc:'Only the essentials stay in the kernel; everything else runs in user space and talks by message passing. More secure and extensible, but messages cost performance.',
+  zones:[{t:'User space',p:[['apps','Your apps'],['fsrv','File server'],['nsrv','Network server'],['drv','Driver']]},{t:'Kernel',p:[['core','Tiny kernel: messages, scheduling, basic memory']]}],
+  crash:{crash:['drv'],risk:[]},msg:'Only the driver (a normal user-space process) died. The kernel and other services keep running, and the driver can be restarted.'},
+ {k:'Modules',desc:'A small set of core components plus extra services that can be linked in at run time. Common in modern OSes (Linux, macOS, Windows).',
+  zones:[{t:'Kernel',p:[['core','Core kernel'],['mfs','File-system module'],['mnet','Network module'],['mdrv','Driver module']]}],
+  crash:{crash:['mdrv'],risk:['core','mfs','mnet']},msg:'Modules plug in at run time without rebuilding the kernel, but they run inside the kernel, so a buggy one still puts the core at risk.'},
+ {k:'Hybrid',desc:'Mixes structures to balance speed, security and usability. macOS combines a microkernel and monolithic parts; Android is a Linux kernel with lots of middleware.',
+  zones:[{t:'User space',p:[['apps','Your apps'],['mw','Middleware / services']]},{t:'Kernel',p:[['micro','Message-passing core'],['mono','Monolithic chunk (drivers, files)']]}],
+  crash:{crash:['mono'],risk:['micro','mw','apps']},msg:'The monolithic chunk takes drivers and file systems down with it. The microkernel core may survive, which is the whole point of a hybrid design.'}
+];
+
+function structLab(done){
+ const seen=new Set(['Monolithic']);let cur=STRUCTS[0],crashed=null,didCrash=false;
+ const diag=h('div'),note=h('div',{class:'msg'});
+ const check=()=>{if(seen.size>=STRUCTS.length&&didCrash)done();};
+ function target(){return cur.crash.crash[0];}
+ function targetLabel(){for(const z of cur.zones)for(const [id,label] of z.p)if(id===target())return label;return target();}
+ function inject(id){
+  if(id!==target()){toast(`This demo injects the fault into: ${targetLabel()}`);return;}
+  crashed=id;didCrash=true;draw();check();
+ }
+ function draw(){
+  const risk=new Set(crashed?cur.crash.risk:[]);
+  diag.replaceChildren(...cur.zones.map(z=>h('div',{class:'zone'},
+   h('div',{class:'zone-t'},z.t),
+   h('div',{class:'zone-p'},z.p.map(([id,label])=>h('button',{
+    class:'comp'+(id===crashed?' crashed':risk.has(id)?' risk':crashed?' safe':''),
+    type:'button',onclick:()=>inject(id)},label))))));
+  note.className='msg '+(crashed?'':'good');
+  note.innerHTML=crashed?`<b>${cur.k}</b> — ${cur.msg}`:`<b>${cur.k}</b> — ${cur.desc}`;
+  btn.textContent=`Inject a fault into ${targetLabel()}`;
+  btn.disabled=!!crashed;
+ }
+ const tabs=Seg(STRUCTS.map(s=>[s.k,s.k]),cur.k,k=>{
+  cur=STRUCTS.find(s=>s.k===k);seen.add(k);crashed=null;draw();check();
+ });
+ const btn=h('button',{class:'btn',type:'button',onclick:()=>inject(target())},`Inject a fault into ${targetLabel()}`);
+ draw();
+ return h('div',null,tabs.el,h('p',{class:'muted'},'Click a component to inject a fault, or use the button. Visit all five structures and break at least one to finish.'),diag,h('div',{class:'btnrow'},btn),note);
+}
+
+/* ---------- lesson definition ---------- */
+registerLesson({
+ id:2,title:'Operating System Structure',sub:'The services an OS offers, how programs ask for them, how code gets loaded, and how kernels are organised internally.',
+ topics:['OS services','System calls & APIs','Linkers and loaders','Monolithic, layered, microkernel','Booting & debugging'],
+ sections:[
+  {h:'OS services',
+   p:['A modern OS offers services to two audiences. <b>User-facing services</b> make programs usable: a user interface (GUI, shell, touch), program execution, I/O operations, file-system manipulation, and communication between processes. <b>System-facing services</b> keep the machine healthy: error detection, resource allocation, accounting, and protection/security.',
+      'A <b>system program</b> is a normal user-mode program that ships with the OS (shell, file manager, compiler). It is not part of the kernel; it simply uses system calls like every other program.']},
+  {h:'System calls and APIs',
+   p:['A <b>system call</b> is the only legal way for a user program to ask the kernel to do something. The program does not usually write raw system calls; it calls a library function in an <b>API</b> such as POSIX, Windows API, or the Java API, and the library performs the trap.',
+      'Arguments have to cross the user/kernel boundary. There are three classic ways: keep them in <b>registers</b> (fast, but limited), put them in a <b>block or table</b> in memory and pass its address in a register (the usual choice for many arguments), or <b>push them onto the stack</b> (simple, but the kernel must validate the stack carefully).',
+      'Common categories: process control (<code>fork</code>, <code>exec</code>, <code>wait</code>, <code>exit</code>), file management (<code>open</code>, <code>read</code>, <code>write</code>, <code>close</code>), device management, information maintenance, and communication (pipes, shared memory, sockets).'],
+   callout:{kind:'tip',label:'Exam trap',text:'A system call is a mechanism; an API is the programming interface. One API function may make several system calls, and the same API can exist on very different kernels.'}},
+  {h:'Linkers and loaders',
+   p:['Source code becomes a running program in stages: <b>compile</b> to object code, <b>link</b> object files and libraries into an executable, then <b>load</b> it into memory before execution.',
+      'A <b>static linker</b> copies library code into the executable at build time. A <b>dynamic linker</b> resolves shared libraries (DLLs / <code>.so</code> files) at load time or even at first call, so many programs share one copy in memory. Dynamic linking saves space and allows library updates without rebuilding — but it creates dependency problems such as “DLL hell” when the wrong version is found.',
+      'The <b>loader</b> maps the executable into the address space, sets up the stack and heap, and jumps to the entry point. Modern systems combine linking and loading in one dynamic loader.']},
+  {h:'Kernel designs',
+   p:['<b>Monolithic:</b> one large kernel in one address space. Fast because everything can call everything directly; risky because one bad driver can crash everything.',
+      '<b>Layered:</b> each layer may only use the layers below. Easy to debug and reason about, but every request may pass through many layers, costing performance.',
+      '<b>Microkernel:</b> keep only scheduling, basic memory management, and message passing in the kernel; move file systems, drivers, and network stacks into user space. More reliable and secure because a crashed service can restart without killing the kernel, but message passing is slower than a direct function call.',
+      '<b>Modules:</b> a small core plus loadable modules that can be added at run time (Linux kernel modules, macOS kexts). Flexible, but modules still run in kernel space, so a buggy module can still take the core down.',
+      '<b>Hybrid:</b> mix the approaches. macOS uses a Mach microkernel plus BSD and driver code in the kernel; Windows and Android also blend designs.']},
+  {h:'Booting and debugging',
+   p:['<b>Booting</b> starts with firmware (BIOS/UEFI) running a <b>bootstrap loader</b>, which loads the kernel. The kernel initialises hardware and data structures, then starts the first user process (<code>init</code> / <code>systemd</code>), which starts the rest of the system.',
+      'When things go wrong, the OS gives you tools: <b>core dumps</b> and <b>crash dumps</b> for post-mortem analysis, <b>tracing</b> (strace, dtrace, perf) to watch system calls and kernel events, <b>logging</b>, and <b>profiling</b> to find hot spots. Knowing these tools is part of understanding the OS, not an afterthought.']}
+ ],
+ acts:[
+  {key:'params',title:'Passing system-call parameters',desc:'Change how many arguments a call needs and watch them move from registers to a memory table.',lab:paramsLab},
+  {key:'struct',title:'Kernel structure fault injector',desc:'Visit five kernel designs, break a component, and see how far the damage spreads.',lab:structLab}
+ ]
+});
+/* ================= LESSON 3 : I/O AND DISPLAY ================= */
+function ioSim(done){const used=new Set();let N=4,W=6;const O=1;
+ const out=h('div');
+ const nS=Slider('Words to transfer (N)',1,8,N,v=>{N=v;draw();});
+ const wS=Slider('Device wait per word (W units)',2,10,W,v=>{W=v;draw();});
+ let mode='poll';
+ const seg=Seg([['poll','Polling'],['int','Interrupts'],['dma','DMA']],'poll',m=>{mode=m;used.add(m);draw();if(used.size>=3)done();});
+ used.add('poll');
+ function lane(label,blocks){return h('div',{class:'lane-row'},h('b',{class:'mono'},label),h('div',{class:'lane'},blocks.map(([c,u,t])=>h('div',{class:'blk '+c,style:`flex:${u}`},t||''))));}
+ function draw(){N=+nS.inp.value;W=+wS.inp.value;
+  let waste,free,total,note;const dev=[],cpu=[];
+  if(mode==='poll'){waste=N*W;free=0;total=N*W;note=`The CPU asks “ready yet?” over and over for ${W} units per word, so waste = N × W = ${N} × ${W} = <b>${waste}</b> units.`;
+   for(let i=0;i<N;i++){cpu.push(['busy',W,'wait']);}
+   dev.push(['dev',total,'device working']);}
+  else if(mode==='int'){waste=N*O;free=N*W;total=N*(W+O);note=`The CPU does other work while waiting, but pays ${O} unit to handle each interrupt. Waste = N × O = <b>${waste}</b>, free time = N × W = <b>${free}</b>.`;
+   for(let i=0;i<N;i++){cpu.push(['free',W,'free']);cpu.push(['busy',O,'ISR']);}
+   dev.push(['dev',total,'device working']);}
+  else{waste=2*O;free=N*W;total=N*W+2*O;note=`The DMA controller moves the whole block. The CPU pays ${O} unit to set it up and ${O} unit for the completion interrupt. Waste = 2 × O = <b>${waste}</b>, free time = N × W = <b>${free}</b>.`;
+   cpu.push(['busy',O,'set']);cpu.push(['free',N*W,'free for other work']);cpu.push(['busy',O,'done']);
+   dev.push(['dev',total,'DMA moves block']);}
+  out.replaceChildren(lane('CPU',cpu),lane('Device',dev),h('p',{class:'msg',html:note}),h('p',{class:'muted'},'Toy model: real costs vary, but the pattern is real — polling wastes CPU, interrupts per word still cost, DMA pays once per block.'));}
+ draw();
+ return h('div',null,seg.el,nS.el,wS.el,h('p',{class:'muted'},'Interrupt handling costs 1 unit here. Try all three modes to finish.'),out);}
+
+function asyncLab(done){let moves=0;const out=h('div');const L=h('input',{type:'range',min:1,max:12,value:4,'aria-label':'device latency',oninput:()=>{moves++;draw();if(moves>=4)done();}});
+ function lane(label,blocks){return h('div',{class:'lane-row'},h('b',{class:'mono'},label),h('div',{class:'lane'},blocks.map(([c,u,t])=>h('div',{class:'blk '+c,style:`flex:${u}`},t))));}
+ function draw(){const l=+L.value;const work=6;
+  const b=3*l+work,nb=Math.max(3*l,work)+3,as=Math.max(work,l)+1;
+  const bl=[];for(let i=0;i<3;i++)bl.push(['busy',l,'wait']);bl.push(['free',work,'work']);
+  out.replaceChildren(
+   lane('Blocking',bl),
+   lane('Non-blocking',[['free',work,'work'],['busy',3,'polls']]),
+   lane('Async',[['busy',1,'start'],['free',Math.max(work,l),'work + I/O overlap']]),
+   h('p',{class:'msg',html:`Read latency L = <b>${l}</b>. Blocking T = 3L + 6 = <b>${b}</b>. Non-blocking: each poll costs 1 unit, T ≈ <b>${nb}</b>. Async T = max(6, L) + 1 = <b>${as}</b>.`}),
+   h('p',{class:'muted'},'Toy model: three reads and 6 units of other work. Move the slider at least four times to finish.'));}
+ draw();
+ return h('div',null,h('label',{class:'mono'},'How slow is the device? (L)',L),out);}
+
+function spoolLab(done){let on=true,ran=0;const out=h('div');
+ const sw=h('button',{class:'btn',type:'button',onclick:()=>{on=!on;sw.textContent=on?'Spooling: ON':'Spooling: OFF';ran++;draw();if(ran>=2)done();}},'Spooling: ON');
+ function lane(label,blocks){return h('div',{class:'lane-row'},h('b',{class:'mono'},label),h('div',{class:'lane'},blocks.map(([c,u,t])=>h('div',{class:'blk '+c,style:`flex:${u}`},t||''))));}
+ function draw(){
+  const seq=on?['A','A','A','A','A','B','B','B','B','B','C','C','C','C','C']:['A','B','C','A','B','C','A','B','C','A','B','C','A','B','C'];
+  const printer=seq.map(x=>['dev',1,x]);
+  const cpu=on?[['busy',3,'queue'],['free',12,'other work']]:[['busy',15,'blocked on printer']];
+  const jobs=h('div',{class:'jobs'},['A','B','C'].map(j=>h('span',{class:'job'},`Job ${j}: 5 pages`)));
+  out.replaceChildren(jobs,lane('CPU',cpu),lane('Printer',printer),
+   h('p',{class:'msg '+(on?'good':''),html:on
+    ?'<b>Spooling ON:</b> each job is copied to a queue on disk. The CPU spends 3 units enqueueing all three jobs, then is free for 12 units of other work. The printer never idles and jobs print in order.'
+    :'<b>Spooling OFF:</b> every process waits for the printer directly. The CPU is blocked for the whole 15 units and the printed pages interleave across jobs.'}),
+   h('p',{class:'muted'},'Toggle the switch twice to finish the lab.'));
+ }
+ draw();
+ return h('div',null,h('div',{class:'btnrow'},sw),out);}
+
+/* ---------- lesson definition ---------- */
+registerLesson({
+ id:3,title:'I/O and Display Interfaces',sub:'How the CPU talks to devices: buses, controllers, polling, interrupts, DMA, and the difference between blocking, non-blocking, and asynchronous I/O.',
+ topics:['Buses & controllers','Polling vs interrupts vs DMA','Blocking / non-blocking / async','Kernel I/O subsystem','Life of a read request'],
+ sections:[
+  {h:'Buses and controllers',
+   p:['A computer is a set of components connected by <b>buses</b>. The CPU, memory, and devices all sit on these wires (or on modern point-to-point links such as PCIe). A <b>device controller</b> is the hardware that operates one device: it has registers the CPU can read and write, plus a local buffer for data.',
+      'The CPU never “knows” how a disk works. It writes commands to the controller’s registers and reads status back. A <b>device driver</b> is the kernel code that knows the details of one controller and exposes a uniform interface to the rest of the OS.'],
+   callout:{kind:'tip',label:'Mental model',text:'CPU ↔ controller registers = control. Controller ↔ device = the controller’s job. Driver = the translator that hides the difference between controllers.'}},
+  {h:'Polling, interrupts, and DMA',
+   p:['<b>Polling:</b> the CPU repeatedly reads the status register until the device is ready. Simple, and fine for a very fast device, but it burns CPU cycles while waiting.',
+      '<b>Interrupts:</b> the CPU starts the device, then does other work. When the device finishes, it raises an interrupt; the CPU saves state, runs the interrupt service routine (ISR), and resumes. Better CPU utilisation, but every word transferred can cost an interrupt — expensive when there are millions of bytes.',
+      '<b>DMA (direct memory access):</b> the CPU programs a DMA controller with the memory address and length, then walks away. The controller moves the whole block directly to or from memory and raises one interrupt when the block is done. This is how disks, network cards, and GPUs move large amounts of data.'],
+   callout:{kind:'warn',label:'Common mistake',text:'DMA does not remove the CPU from the transfer — it removes the CPU from <i>copying each word</i>. The CPU still sets up the transfer and handles the completion interrupt.'}},
+  {h:'Blocking, non-blocking, and asynchronous I/O',
+   p:['<b>Blocking:</b> the process calls <code>read()</code> and sleeps until the data is ready. Easy to program; the process cannot do anything else meanwhile.',
+      '<b>Non-blocking:</b> the call returns immediately. If the data is not ready it returns “would block” (or partial data), and the program must poll or try again later. The process stays runnable, but polling still costs time.',
+      '<b>Asynchronous:</b> the process starts the operation and continues. The OS completes the transfer in the background and later notifies the process (signal, callback, completion queue, or <code>select</code>/<code>epoll</code> readiness). This gives the best overlap when there is other work to do, but the program must manage in-flight operations.',
+      'Rule of thumb: blocking is simplest; non-blocking avoids sleeping but wastes cycles polling; asynchronous maximises overlap but adds complexity.']},
+  {h:'The kernel I/O subsystem',
+   p:['The kernel sits between applications and drivers and provides common services:',
+      '<b>Buffering</b> absorbs speed mismatches and holds data while it is being transferred. <b>Caching</b> keeps recently used data in fast memory. <b>Spooling</b> queues output for a dedicated device (classically a printer) so processes do not wait for it. The subsystem also handles <b>error reporting</b>, <b>device reservation</b>, and <b>scheduling</b> of I/O requests.'],
+   list:['<b>Scheduling:</b> reorder requests to improve throughput (e.g. disk elevator algorithms).','<b>Buffering:</b> copy through kernel memory when producer and consumer speeds differ.','<b>Caching:</b> keep a copy of data that is likely to be read again.','<b>Spooling:</b> turn a dedicated device into a queue shared by many processes.']},
+  {h:'Life of a read request',
+   p:['Trace one <code>read(fd, buf, n)</code> from start to finish:',
+      'The program traps into the kernel. The kernel checks the file descriptor and permissions, looks up the file’s data, and checks the page cache. On a hit, it copies data to the user buffer and returns. On a miss, it issues a request to the device driver, blocks the process, and schedules someone else.',
+      'The driver programs the controller (or DMA engine). The device transfers data to memory and interrupts. The ISR wakes the waiting process, the kernel copies or maps the data into the user buffer, and the process becomes runnable again. The scheduler eventually resumes it, and <code>read()</code> returns the byte count.'],
+   callout:{kind:'tip',label:'Big picture',text:'Every layer adds overhead but buys something: the system call buys protection, buffering buys speed matching, DMA buys CPU freedom, and scheduling buys fairness.'}}
+ ],
+ acts:[
+  {key:'io',title:'Polling vs interrupts vs DMA',desc:'Change the transfer size and device speed, then compare CPU waste and free time across all three strategies.',lab:ioSim},
+  {key:'async',title:'Blocking vs non-blocking vs async',desc:'Slide the device latency and compare total time for three reads under each I/O style.',lab:asyncLab},
+  {key:'spool',title:'Spooling a printer',desc:'Toggle spooling on and off to see how a queue frees the CPU from a slow dedicated device.',lab:spoolLab}
+ ]
+});
+/* ================= LESSON 4 : PROCESSES ================= */
+const PSTATES = [
+  { id: 'New', an: 'Filling out onboarding paperwork', d: 'The OS is creating the process and allocating its initial Process Control Block (PCB).' },
+  { id: 'Ready', an: 'Sitting in the waiting room with your file ready', d: 'Loaded in main memory and waiting for the short-term scheduler to assign a CPU core.' },
+  { id: 'Running', an: 'Actively meeting with the doctor', d: 'Instructions are currently being executed on a CPU core.' },
+  { id: 'Waiting', an: 'Waiting for lab results before returning', d: 'Paused until an external event occurs (such as disk I/O completion or a child signal).' },
+  { id: 'Terminated', an: 'Checked out and discharged', d: 'Finished execution; the OS deallocates resources and leaves an exit status for the parent.' }
+];
+
+function statePcbLab(done) {
+  let state = 'New', pc = 0x0400, regs = 'R0=0, R1=0', ctxSwitches = 0;
+  const seen = new Set(['New']);
+  const box = h('div', { class: 'bitbox user' });
+  const pcb = h('div', { class: 'panel' });
+  const log = h('div', { class: 'log' });
+  const say = (t, c) => log.prepend(h('div', { class: 'lg ' + (c || ''), html: t }));
+
+  function paint() {
+    const info = PSTATES.find(s => s.id === state);
+    box.className = 'bitbox ' + (state === 'Running' ? 'kern' : 'user');
+    box.innerHTML = `<span class="mb">STATE: ${state.toUpperCase()}</span><span class="mn">Like: ${info.an}</span>`;
+    pcb.innerHTML = `<b>Process Control Block (PCB · PID 1042)</b> · Context Switches: <b>${ctxSwitches}</b><br>
+      <span class="mono">State: ${state} | PC: 0x${pc.toString(16).padStart(4, '0')} | Registers: [${regs}] | Open Files: [stdin, stdout]</span>
+      <div class="cnt" style="margin-top:6px">${info.d}</div>`;
+    if (seen.size >= 5) done();
+  }
+
+  function step(target, msg, kind) {
+    if (state === 'Terminated' && target !== 'Reset') {
+      say('Process is already <b>Terminated</b>. Click Reset to spawn a new process.', 't');
+      return;
+    }
+    if (target === 'Reset') {
+      state = 'New'; pc = 0x0400; regs = 'R0=0, R1=0'; ctxSwitches = 0;
+      say('Spawned fresh process PID 1042 in <b>New</b> state.');
+      paint();
+      return;
+    }
+    const valid = {
+      New: ['Ready'],
+      Ready: ['Running'],
+      Running: ['Ready', 'Waiting', 'Terminated'],
+      Waiting: ['Ready']
+    };
+    if (!valid[state] || !valid[state].includes(target)) {
+      say(`Invalid transition: cannot go directly from <b>${state}</b> → <b>${target}</b>!`, 't');
+      return;
+    }
+    if (state === 'Running' && (target === 'Ready' || target === 'Waiting')) {
+      ctxSwitches++;
+      pc += 0x0014;
+      regs = `R0=${ctxSwitches * 7}, R1=0xFF`;
+      say(`<b>Context Switch #${ctxSwitches}:</b> Saved PC (0x${pc.toString(16)}) & registers into PID 1042's PCB.`, 't');
+    } else if (target === 'Running') {
+      say(`<b>Dispatcher:</b> Restored PID 1042's PCB into CPU registers and jumped to PC 0x${pc.toString(16)}.`, 'ok');
+    }
+    state = target;
+    seen.add(state);
+    say(msg, kind || '');
+    paint();
+  }
+
+  paint();
+  return h('div', null,
+    box,
+    pcb,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn', type: 'button', onclick: () => step('Ready', 'Long-term scheduler <b>admitted</b> process to the Ready Queue.', 'ok') }, 'Admit (New→Ready)'),
+      h('button', { class: 'btn', type: 'button', onclick: () => step('Running', 'Short-term scheduler <b>dispatched</b> process to CPU.') }, 'Dispatch (Ready→Run)'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => step('Ready', 'Timer <b>interrupt</b> fired! Preempted back to Ready Queue.') }, 'Interrupt (Run→Ready)'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => step('Waiting', 'Process requested disk read; moved to <b>I/O Wait Queue</b>.') }, 'I/O Wait (Run→Wait)'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => step('Ready', 'Disk controller fired <b>I/O completion</b> interrupt; back to Ready.', 'ok') }, 'I/O Done (Wait→Ready)'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => step('Terminated', 'Process called <code>exit(0)</code>; resources reclaimed.', 'ok') }, 'Exit (Run→Term)'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => step('Reset') }, 'Reset')
+    ),
+    log,
+    h('p', { class: 'muted' }, 'Visit all 5 states (including an interrupt or I/O wait) to complete the lab.')
+  );
+}
+
+function forkIpcLab(done) {
+  let didFork = false, didExec = false, didWait = false, ipcMode = 'shm';
+  const tree = h('div', { class: 'panel' });
+  const ipcBox = h('div', { class: 'panel' });
+  const log = h('div', { class: 'log' });
+  const say = (t, c) => log.prepend(h('div', { class: 'lg ' + (c || ''), html: t }));
+  const chk = () => { if (didFork && didExec && didWait) done(); };
+
+  function renderTree() {
+    tree.innerHTML = `<b>Process Tree & Return Values</b><br>
+      <span class="mono">Parent (PID 200)</span> → calls <code>pid = fork()</code> → receives <code>pid = 201</code> (child's PID)<br>
+      ${didFork ? `<span class="mono">└─ Child (PID 201)</span> → receives <code>pid = 0</code> · Address space: <b>${didExec ? 'Replaced via exec() (/bin/ls)' : 'Exact duplicate of Parent (Copy-on-Write)'}</b> · Status: <b>${didWait ? 'Reaped via wait()' : 'Running concurrently'}</b>` : '<span class="muted">Click fork() below to spawn a child process.</span>'}`;
+  }
+
+  function renderIpc() {
+    if (ipcMode === 'shm') {
+      ipcBox.innerHTML = `<b>IPC Model: Shared Memory</b> · <i>Like a shared whiteboard between desks</i><br>
+        Kernel sets up a shared RAM region once; processes read/write directly at memory speed without kernel intervention per message.
+        <div class="mini"><span>Speed</span><div class="bar sm"><i style="width:95%"></i></div></div>
+        <div class="mini"><span>Kernel Overhead</span><div class="bar sm"><i style="width:15%"></i></div></div>`;
+    } else {
+      ipcBox.innerHTML = `<b>IPC Model: Message Passing</b> · <i>Like sending letters through the post office</i><br>
+        Processes call <code>send()</code> and <code>receive()</code> system calls; kernel copies data into a message queue. Ideal for small data & distributed systems.
+        <div class="mini"><span>Speed</span><div class="bar sm"><i style="width:45%"></i></div></div>
+        <div class="mini"><span>Kernel Overhead</span><div class="bar sm"><i style="width:85%"></i></div></div>`;
+    }
+  }
+
+  renderTree();
+  renderIpc();
+
+  return h('div', null,
+    tree,
+    h('div', { class: 'btnrow' },
+      h('button', {
+        class: 'btn', type: 'button', onclick: () => {
+          didFork = true;
+          say('<code>fork()</code> called! Parent gets <b>201</b>; Child gets <b>0</b>.', 'ok');
+          renderTree(); chk();
+        }
+      }, '1. Call fork()'),
+      h('button', {
+        class: 'btn ghost', type: 'button', onclick: () => {
+          if (!didFork) return say('Call <code>fork()</code> first so a child exists!', 't');
+          didExec = true;
+          say('Child called <code>exec("/bin/ls")</code>: its memory image is overwritten with a new program.', 'ok');
+          renderTree(); chk();
+        }
+      }, '2. Child calls exec()'),
+      h('button', {
+        class: 'btn ghost', type: 'button', onclick: () => {
+          if (!didFork) return say('Call <code>fork()</code> first!', 't');
+          didWait = true;
+          say('Parent called <code>wait()</code>: collected child exit status (prevented a <b>zombie</b> process!).', 'ok');
+          renderTree(); chk();
+        }
+      }, '3. Parent calls wait()')
+    ),
+    ipcBox,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { ipcMode = 'shm'; renderIpc(); } }, 'Inspect Shared Memory'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { ipcMode = 'msg'; renderIpc(); } }, 'Inspect Message Passing')
+    ),
+    log,
+    h('p', { class: 'muted' }, 'Step through fork(), exec(), and wait() to finish the lab.')
+  );
+}
+
+/* ---------- lesson definition ---------- */
+registerLesson({
+  id: 4,
+  title: 'Processes',
+  sub: 'How a passive program becomes an active process, its memory layout, PCB context switches, process creation, and IPC.',
+  topics: ['Process memory layout', 'Process states & PCB', 'Schedulers & context switch', 'fork(), exec(), zombies & orphans', 'Shared memory vs message passing'],
+  sections: [
+    {
+      h: 'Program vs. Process & Memory Layout',
+      p: [
+        'A <b>program</b> is a passive file sitting on disk (like an unbaked recipe); a <b>process</b> is a program in active execution (the chef actively cooking with ingredients on the counter). Opening two browser tabs creates two separate processes with their own states and resources[cite: 3].',
+        'Inside RAM, a process is organized into four distinct sections from low to high memory addresses[cite: 4, 5]:'
+      ],
+      list: [
+        '<b>Text section:</b> the compiled executable program instructions (read-only)[cite: 4].',
+        '<b>Data section:</b> global and static variables (split into initialized and uninitialized/BSS data)[cite: 4, 5].',
+        '<b>Heap:</b> memory dynamically allocated at runtime (e.g., via <code>malloc()</code> or <code>new</code>); grows upward[cite: 4, 5].',
+        '<b>Stack:</b> temporary storage for function parameters, return addresses, and local variables; grows downward toward the heap[cite: 4, 5].'
+      ],
+      callout: { kind: 'tip', label: 'Exam trap', text: 'Local variables inside <code>main()</code> live on the <b>stack</b>, global variables live in <b>data</b>, and pointers returned by <code>malloc()</code> point to the <b>heap</b>[cite: 5].' }
+    },
+    {
+      h: 'Process States & The Process Control Block (PCB)',
+      p: [
+        'As a process runs, it transitions among five states: <b>New</b> (being created), <b>Ready</b> (in RAM waiting for CPU), <b>Running</b> (executing on CPU), <b>Waiting</b> (blocked for I/O or an event), and <b>Terminated</b> (finished)[cite: 6].',
+        'The OS tracks every process using a kernel data structure called the <b>Process Control Block (PCB)</b> — think of it as the process’s medical chart[cite: 7]. It stores the process state, PID, <b>Program Counter (PC)</b>, CPU registers, scheduling priority, memory-management tables, accounting info, and open I/O files[cite: 7].'
+      ],
+      callout: { kind: 'warn', label: 'Common mistake', text: 'Only <b>one</b> process can be <i>Running</i> per CPU core at any instant, whereas many processes can sit in the <i>Ready</i> or <i>Waiting</i> queues simultaneously[cite: 6, 37].' }
+    },
+    {
+      h: 'Process Scheduling & Context Switching',
+      p: [
+        'Processes move between three main queues: the <b>job queue</b> (all processes in the system), the <b>ready queue</b> (in RAM waiting for CPU), and <b>device queues</b> (waiting for specific I/O devices)[cite: 12].',
+        'Three schedulers manage this flow: the <b>Long-Term Scheduler</b> admits jobs from disk into RAM and controls the <i>degree of multiprogramming</i> (balancing I/O-bound and CPU-bound jobs); the <b>Short-Term Scheduler</b> picks the next Ready process for the CPU milliseconds at a time; and the <b>Medium-Term Scheduler</b> temporarily swaps processes out of RAM to relieve memory pressure[cite: 13].',
+        'Switching the CPU from one process to another requires a <b>context switch</b>: saving the old process’s state into its PCB and loading the new process’s PCB[cite: 14]. Context switching is <b>pure overhead</b> — the CPU does zero useful user work during the switch[cite: 14].'
+      ]
+    },
+    {
+      h: 'Process Creation & Termination',
+      p: [
+        'In UNIX/Linux, a parent process spawns a child using <code>fork()</code>[cite: 16]. Both continue executing right after <code>fork()</code>, distinguished only by its return value: <code>fork()</code> returns <b>0</b> to the child and the <b>child’s positive PID</b> to the parent. Often the child immediately calls <code>exec()</code> to replace its duplicated memory space with a brand-new program[cite: 16].',
+        'When a child finishes via <code>exit()</code>, its parent collects its exit status via <code>wait()</code>[cite: 17].'
+      ],
+      list: [
+        '<b>Zombie process:</b> a child that has terminated via <code>exit()</code>, but its parent has not yet called <code>wait()</code> — its PCB entry still lingers in the process table[cite: 17].',
+        '<b>Orphan process:</b> a running child whose parent terminated early without calling <code>wait()</code>; the OS re-parents it to <code>init</code> (PID 1), which periodically calls <code>wait()</code> to reap it[cite: 17].',
+        '<b>Cascading termination:</b> in some OSes, terminating a parent automatically terminates all of its descendants[cite: 17].'
+      ],
+      callout: { kind: 'tip', label: 'Exam trap', text: 'Don’t confuse zombies and orphans! A <b>zombie</b> is dead (terminated) waiting for a living parent to call <code>wait()</code>; an <b>orphan</b> is alive after its parent died[cite: 17].' }
+    },
+    {
+      h: 'Interprocess Communication (IPC)',
+      p: [
+        '<b>Independent</b> processes share no data; <b>cooperating</b> processes exchange data for information sharing, speedup, and modularity using two primary IPC models[cite: 18, 19]:',
+        '<b>Shared Memory</b> establishes a region of RAM mapped into both processes’ address spaces[cite: 19]. After initial setup by the kernel, reads and writes happen at full memory speed without syscalls, though processes must synchronize access themselves[cite: 19]. <b>Message Passing</b> uses kernel-mediated <code>send()</code> and <code>receive()</code> calls — slower due to syscall overhead, but safer and essential across networks via <b>Sockets</b> (IP + port) and <b>Remote Procedure Calls (RPC)</b>[cite: 19, 20]. On a single machine, <b>ordinary pipes</b> allow one-way parent-child communication, while <b>named pipes (FIFOs)</b> allow bidirectional communication between unrelated processes[cite: 21].'
+      ]
+    }
+  ],
+  acts: [
+    { key: 'pcb', title: 'Process State & PCB Simulator', desc: 'Transition a process across all 5 states and watch its PCB and context-switch counter update.', lab: statePcbLab },
+    { key: 'forkipc', title: 'fork() Tree & IPC Explorer', desc: 'Trace parent/child return values through fork(), exec(), and wait(), and compare Shared Memory vs Message Passing.', lab: forkIpcLab }
+  ]
+});/* ================= LESSON 5 : THREADS ================= */
+function amdahlLab(done) {
+  let stepIdx = 0;
+  const info = h('div', { class: 'panel' });
+  const stepsBox = h('div', { class: 'panel' });
+  const slS = h('input', { type: 'range', min: 5, max: 95, step: 5, value: 25, oninput: () => { stepIdx = 0; paint(); } });
+  const slN = h('input', { type: 'range', min: 1, max: 32, step: 1, value: 4, oninput: () => { stepIdx = 0; paint(); } });
+
+  function paint() {
+    const S = +slS.value / 100;
+    const N = +slN.value;
+    const parallel = +(1 - S).toFixed(2);
+    const parTime = +(parallel / N).toFixed(4);
+    const denom = +(S + parTime).toFixed(4);
+    const speedup = +(1 / denom).toFixed(2);
+    const maxSpeedup = +(1 / S).toFixed(2);
+
+    info.innerHTML = `<b>Parameters:</b> Serial portion <code>S = ${(S * 100).toFixed(0)}% (${S.toFixed(2)})</code> · Cores <code>N = ${N}</code><br>
+      <div class="mini"><span>Serial bottleneck (S)</span><div class="bar sm"><i style="width:${S * 100}%"></i></div></div>
+      <div class="mini"><span>Parallelizable work (1 − S)</span><div class="bar sm"><i style="width:${parallel * 100}%"></i></div></div>
+      <div class="cnt" style="margin-top:6px">Theoretical ceiling as N → ∞: <code>1 / S = ${maxSpeedup}×</code> (even with a million cores!).</div>`;
+
+    const allSteps = [
+      `<b>Step 1 — Formula:</b> <code>Speedup ≤ 1 / (S + (1 − S) / N)</code>`,
+      `<b>Step 2 — Split the workload:</b> Serial <code>S = ${S.toFixed(2)}</code>, Parallel <code>1 − S = ${parallel.toFixed(2)}</code>`,
+      `<b>Step 3 — Divide parallel work across ${N} core(s):</b> <code>${parallel.toFixed(2)} / ${N} = ${parTime}</code>`,
+      `<b>Step 4 — Sum total new execution fraction:</b> <code>${S.toFixed(2)} + ${parTime} = ${denom}</code>`,
+      `<b>Step 5 — Final Maximum Speedup:</b> <code>1 / ${denom} = <b>${speedup}×</b></code> (vs. theoretical max ${maxSpeedup}×)`
+    ];
+
+    stepsBox.innerHTML = stepIdx === 0
+      ? '<span class="muted">Click <b>Next Step</b> below to solve Amdahl’s Law step-by-step for your slider values.</span>'
+      : allSteps.slice(0, stepIdx).join('<br>');
+
+    if (stepIdx >= allSteps.length) done();
+  }
+
+  paint();
+  return h('div', null,
+    h('label', { class: 'mono' }, 'Serial Portion (S %): ', slS),
+    h('label', { class: 'mono' }, 'Number of Cores (N): ', slN),
+    info,
+    stepsBox,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn', type: 'button', onclick: () => { if (stepIdx < 5) stepIdx++; paint(); } }, 'Next Step →'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { stepIdx = 5; paint(); } }, 'Reveal All Steps')
+    ),
+    h('p', { class: 'muted' }, 'Walk through all 5 calculation steps to finish the lab.')
+  );
+}
+
+function threadModelsLab(done) {
+  let model = 'm21', blocked = false;
+  const tested = new Set();
+  const stage = h('div', { class: 'panel' });
+  const log = h('div', { class: 'log' });
+  const say = (t, c) => log.prepend(h('div', { class: 'lg ' + (c || ''), html: t }));
+
+  const MODELS = {
+    m21: {
+      name: 'Many-to-One Model',
+      kCount: 1,
+      multicore: 'No (only 1 kernel thread can enter the kernel/CPU at a time)',
+      desc: 'Many user-level threads map onto a single kernel thread managed by a user-space library.'
+    },
+    o2o: {
+      name: 'One-to-One Model',
+      kCount: 4,
+      multicore: 'Yes (true parallelism across up to 4 CPU cores; used by Linux & Windows)',
+      desc: 'Each user thread maps to its own dedicated kernel thread.'
+    },
+    m2m: {
+      name: 'Many-to-Many Model',
+      kCount: 2,
+      multicore: 'Yes (up to 2 kernel threads run concurrently while Multiplexing 4 user threads)',
+      desc: 'Many user threads are multiplexed onto a smaller or equal pool of kernel threads.'
+    }
+  };
+
+  function paint() {
+    const m = MODELS[model];
+    const uStates = [0, 1, 2, 3].map(i => {
+      if (!blocked) return `U${i + 1}: RUN`;
+      if (model === 'm21') return i === 0 ? 'U1: BLOCKED (I/O)' : `U${i + 1}: FROZEN!`;
+      return i === 0 ? 'U1: BLOCKED (I/O)' : `U${i + 1}: RUNNING`;
+    });
+    const kStates = Array.from({ length: m.kCount }, (_, i) => {
+      if (!blocked) return `K${i + 1}: ACTIVE`;
+      if (model === 'm21') return 'K1: BLOCKED IN KERNEL';
+      return i === 0 ? 'K1: BLOCKED (U1)' : `K${i + 1}: RUNNING`;
+    });
+
+    stage.innerHTML = `<b>${m.name}</b> · Multicore Parallelism: <b>${m.multicore}</b><br>
+      <span class="muted">${m.desc}</span><br><br>
+      <span class="mono"><b>User Space (4 threads):</b> [ ${uStates.join(' | ')} ]</span><br>
+      <span class="mono"><b>Kernel Space (${m.kCount} thread${m.kCount > 1 ? 's' : ''}):</b> [ ${kStates.join(' | ')} ]</span>`;
+  }
+
+  function triggerIo() {
+    blocked = !blocked;
+    tested.add(model);
+    if (blocked) {
+      if (model === 'm21') {
+        say('<b>Many-to-One Trap!</b> U1 made a blocking <code>read()</code> syscall. Because all 4 user threads share 1 kernel thread, the <b>entire process freezes</b>!', 't');
+      } else if (model === 'o2o') {
+        say('<b>One-to-One Advantage:</b> U1/K1 blocked on I/O, so the OS immediately runs U2–U4 on K2–K4 without stalling!', 'ok');
+      } else {
+        say('<b>Many-to-Many Flexibility:</b> U1 blocked on K1, so the user scheduler maps U2–U4 onto K2 to keep making progress!', 'ok');
+      }
+    } else {
+      say('I/O completed; all threads resumed normal execution.');
+    }
+    paint();
+    if (tested.size >= 3) done();
+  }
+
+  paint();
+  return h('div', null,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { model = 'm21'; blocked = false; paint(); } }, 'Many-to-One'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { model = 'o2o'; blocked = false; paint(); } }, 'One-to-One'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { model = 'm2m'; blocked = false; paint(); } }, 'Many-to-Many')
+    ),
+    stage,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn', type: 'button', onclick: triggerIo }, 'Simulate Blocking I/O on Thread U1')
+    ),
+    log,
+    h('p', { class: 'muted' }, 'Test blocking I/O across all 3 multithreading models to finish the lab.')
+  );
+}
+
+/* ---------- lesson definition ---------- */
+registerLesson({
+  id: 5,
+  title: 'Threads',
+  sub: 'Lightweight execution units inside a process, multicore parallelism, Amdahl’s Law, multithreading models, and threading pitfalls.',
+  topics: ['Shared vs private thread state', 'Data vs task parallelism', 'Amdahl’s Law', 'Multithreading models', 'Implicit threading & issues'],
+  sections: [
+    {
+      h: 'What is a Thread? (Shared vs. Private Resources)',
+      p: [
+        'A <b>thread</b> (or lightweight process) is the basic unit of CPU utilization[cite: 24]. Think of a process as a restaurant kitchen and threads as multiple chefs working inside that same kitchen at once: one chops vegetables, one grills, and one plates dishes[cite: 24].',
+        'Threads within the same process <b>share</b> the <b>code (text)</b> section, <b>data</b> section (global variables), heap, and open files — which makes thread creation and context switching far cheaper than spawning full processes[cite: 8, 9, 24]. However, each thread must keep its own private execution state[cite: 8, 24]:'
+      ],
+      list: [
+        '<b>Thread ID (TID):</b> unique identifier for the thread[cite: 8].',
+        '<b>Program Counter (PC):</b> tracks which instruction <i>this</i> thread is currently executing[cite: 8, 24].',
+        '<b>Register set:</b> holds the thread’s current working variables[cite: 8, 24].',
+        '<b>Stack:</b> private call stack for each thread’s local variables and function calls[cite: 8, 24].'
+      ],
+      callout: { kind: 'tip', label: 'Benefits (R-R-E-S)', text: 'Remember the four multithreading benefits: <b>Responsiveness</b> (UI stays alive while background thread loads), <b>Resource sharing</b>, <b>Economy</b> (fast creation/switching), and <b>Scalability</b> across multiple CPU cores[cite: 9].' }
+    },
+    {
+      h: 'Multicore Programming & Amdahl’s Law',
+      p: [
+        'A <b>multicore</b> system places multiple computing cores on a single chip, whereas a <b>multiprocessor</b> system uses multiple physical CPU chips[cite: 25]. On a single core, threads take turns (<i>concurrency</i>); on multiple cores, threads execute simultaneously (<i>parallelism</i>)[cite: 25].',
+        '<b>Data parallelism</b> splits subsets of the same data across cores running the same operation (e.g., summing halves of an array), while <b>task parallelism</b> distributes distinct tasks/functions across cores[cite: 25, 26].',
+        '<b>Amdahl’s Law</b> warns us that adding more cores has diminishing returns because of the strictly <b>serial portion ($S$)</b> of a program that cannot be parallelized[cite: 27]: $$\\text{speedup} \\le \\frac{1}{S + \\frac{1 - S}{N}}$$'
+      ],
+      callout: { kind: 'warn', label: 'Exam trap', text: 'If a program is 25% serial ($S = 0.25$), even with infinite cores ($N \\to \\infty$), the maximum possible speedup is $1 / 0.25 = 4\\times$[cite: 27]. Always convert percentages to decimals first!' }
+    },
+    {
+      h: 'Multithreading Models & Libraries',
+      p: [
+        '<b>User-level threads</b> are managed above the kernel by a thread library, while <b>kernel-level threads</b> are scheduled directly by the OS[cite: 28]. Three models map user threads to kernel threads[cite: 28]:'
+      ],
+      list: [
+        '<b>Many-to-One:</b> fast user-space switching, but if one thread makes a blocking system call, the <i>entire process blocks</i>, and threads cannot run in parallel on multicore CPUs[cite: 28].',
+        '<b>One-to-One:</b> each user thread gets a kernel thread; true multicore parallelism and non-blocking isolation, used by <b>Windows</b> and <b>Linux</b> (via <code>clone()</code>)[cite: 28, 32].',
+        '<b>Many-to-Many:</b> multiplexes many user threads onto a smaller or equal pool of kernel threads, balancing flexibility and concurrency[cite: 28].'
+      ]
+    },
+    {
+      h: 'Implicit Threading & Threading Issues',
+      p: [
+        'Rather than manually managing hundreds of threads, developers rely on <b>implicit threading</b> via compilers and runtimes: <b>Thread Pools</b> (pre-created worker threads that eliminate creation/destruction overhead and bound thread count), <b>OpenMP</b> (compiler directives for C/C++), and Apple’s <b>Grand Central Dispatch (GCD)</b>[cite: 30].',
+        'Finally, multithreading introduces subtle OS edge cases[cite: 31]:'
+      ],
+      list: [
+        '<b>fork() & exec():</b> UNIX systems provide two versions of <code>fork()</code> — one duplicates all threads, while another duplicates <i>only</i> the calling thread (used when <code>exec()</code> follows immediately)[cite: 31].',
+        '<b>Thread Cancellation:</b> <i>asynchronous</i> cancellation kills a target thread immediately (risking locked resources), whereas <i>deferred</i> cancellation lets the thread check cancellation points and clean up safely[cite: 31].',
+        '<b>Thread-Local Storage (TLS):</b> gives each thread its own private copy of static/global-like data when thread pools are used[cite: 31].'
+      ]
+    }
+  ],
+  acts: [
+    { key: 'amdahl', title: 'Amdahl’s Law Step-by-Step Solver', desc: 'Adjust serial fraction (S) and core count (N) and step through the speedup equation.', lab: amdahlLab },
+    { key: 'tmodels', title: 'Multithreading Models Simulator', desc: 'Compare Many-to-One, One-to-One, and Many-to-Many when a user thread blocks on I/O.', lab: threadModelsLab }
+  ]
+});/* ================= LESSON 6 : CPU SCHEDULING ================= */
+const SAMPLE_PROCS = [
+  { id: 'P1', at: 0, bt: 8, pr: 3 },
+  { id: 'P2', at: 1, bt: 4, pr: 1 },
+  { id: 'P3', at: 2, bt: 2, pr: 4 },
+  { id: 'P4', at: 3, bt: 3, pr: 2 }
+];
+
+function computeSchedule(algo, quantum) {
+  const procs = SAMPLE_PROCS.map(p => ({ ...p, rem: p.bt, ct: 0, wt: 0, tat: 0 }));
+  const slices = [];
+  let t = 0, completed = 0, rrQueue = [], inQueue = new Set();
+
+  while (completed < procs.length) {
+    const arrived = procs.filter(p => p.at <= t && p.rem > 0);
+    if (algo === 'RR') {
+      procs.forEach(p => {
+        if (p.at <= t && p.rem > 0 && !inQueue.has(p.id)) {
+          rrQueue.push(p);
+          inQueue.add(p.id);
+        }
+      });
+    }
+
+    if (arrived.length === 0) {
+      slices.push({ id: 'IDLE', start: t, end: t + 1, why: 'No processes have arrived yet; CPU sits idle.' });
+      t++;
+      continue;
+    }
+
+    let pick = null, runLen = 1, why = '';
+    if (algo === 'FCFS') {
+      arrived.sort((a, b) => a.at - b.at);
+      pick = arrived[0];
+      runLen = pick.rem;
+      why = `<b>${pick.id}</b> arrived earliest (AT=${pick.at}) and runs non-preemptively for its full burst (${runLen} ms).`;
+    } else if (algo === 'SJF') {
+      arrived.sort((a, b) => a.bt - b.bt || a.at - b.at);
+      pick = arrived[0];
+      runLen = pick.rem;
+      why = `Among ready processes [${arrived.map(p => `${p.id}:${p.bt}ms`).join(', ')}], <b>${pick.id}</b> has the shortest burst (${pick.bt} ms).`;
+    } else if (algo === 'SRTF') {
+      arrived.sort((a, b) => a.rem - b.rem || a.at - b.at);
+      pick = arrived[0];
+      runLen = 1;
+      why = `At t=${t}, <b>${pick.id}</b> has the shortest remaining time (${pick.rem} ms left) among [${arrived.map(p => `${p.id}:${p.rem}`).join(', ')}].`;
+    } else if (algo === 'PRIO') {
+      arrived.sort((a, b) => a.pr - b.pr || a.at - b.at);
+      pick = arrived[0];
+      runLen = pick.rem;
+      why = `<b>${pick.id}</b> holds highest priority (Priority=${pick.pr}, where 1 is highest) and runs to completion.`;
+    } else if (algo === 'RR') {
+      pick = rrQueue.shift();
+      runLen = Math.min(quantum, pick.rem);
+      why = `<b>${pick.id}</b> is at the head of the FIFO queue; gets up to quantum q=${quantum} ms (runs ${runLen} ms).`;
+    }
+
+    const start = t;
+    const end = t + runLen;
+    pick.rem -= runLen;
+    t = end;
+
+    if (algo === 'RR') {
+      procs.forEach(p => {
+        if (p.at <= t && p.rem > 0 && !inQueue.has(p.id) && p.id !== pick.id) {
+          rrQueue.push(p);
+          inQueue.add(p.id);
+        }
+      });
+      if (pick.rem > 0) rrQueue.push(pick);
+      else inQueue.delete(pick.id);
+    }
+
+    if (pick.rem === 0) {
+      pick.ct = t;
+      pick.tat = pick.ct - pick.at;
+      pick.wt = pick.tat - pick.bt;
+      completed++;
+      why += ` <b>${pick.id} finishes at t=${t}!</b>`;
+    }
+    slices.push({ id: pick.id, start, end, why });
+  }
+
+  // Merge adjacent identical slices for clean display (e.g., SRTF ticks)
+  const merged = [];
+  for (const s of slices) {
+    const prev = merged[merged.length - 1];
+    if (prev && prev.id === s.id) {
+      prev.end = s.end;
+      prev.why = s.why;
+    } else {
+      merged.push({ ...s });
+    }
+  }
+  return { procs, slices: merged };
+}
+
+function ganttSolverLab(done) {
+  let algo = 'FCFS', q = 2, step = 0;
+  let sched = computeSchedule(algo, q);
+  const triedAlgos = new Set(['FCFS']);
+
+  const tblBox = h('div', { class: 'panel' });
+  const ganttBox = h('div', { class: 'panel' });
+  const whyBox = h('div', { class: 'panel' });
+  const metricsBox = h('div', { class: 'panel' });
+  const qWrap = h('label', { class: 'mono', style: 'display:none' }, 'Round Robin Time Quantum (q): ');
+  const qSl = h('input', {
+    type: 'range', min: 1, max: 5, value: 2,
+    oninput: () => { q = +qSl.value; qVal.textContent = ` ${q} ms`; resetSim(); }
+  });
+  const qVal = h('span', null, ' 2 ms');
+  qWrap.append(qSl, qVal);
+
+  const quizIn = h('input', { type: 'number', step: '0.01', placeholder: 'e.g. 5.25', style: 'width:110px;margin:0 8px' });
+  const quizOut = h('span', { class: 'mono' });
+
+  function resetSim() {
+    sched = computeSchedule(algo, q);
+    step = 0;
+    quizOut.textContent = '';
+    paint();
+  }
+
+  function paint() {
+    tblBox.innerHTML = `<b>Workload Table</b> · Mode: <b>${algo}</b> ${algo === 'RR' ? `(q=${q})` : ''}<br>
+      <span class="mono">P1 (AT=0, BT=8, Prio=3) | P2 (AT=1, BT=4, Prio=1) | P3 (AT=2, BT=2, Prio=4) | P4 (AT=3, BT=3, Prio=2)</span>`;
+
+    const shown = sched.slices.slice(0, step);
+    const totalTime = sched.slices[sched.slices.length - 1].end;
+
+    if (shown.length === 0) {
+      ganttBox.innerHTML = '<span class="muted">Click <b>Next Step</b> to build the Gantt chart one block at a time.</span>';
+      whyBox.innerHTML = '<b>Scheduler Decision Log:</b> Waiting to dispatch first process at t = 0.';
+    } else {
+      const bars = shown.map(s => {
+        const pct = ((s.end - s.start) / totalTime) * 100;
+        return `<div style="display:inline-block;width:${pct}%;border:1px solid currentColor;padding:4px 2px;text-align:center;box-sizing:border-box">
+          <b>${s.id}</b><br><span class="mono" style="font-size:11px">${s.start}→${s.end}</span></div>`;
+      }).join('');
+      ganttBox.innerHTML = `<b>Gantt Chart (${step}/${sched.slices.length} blocks)</b><div style="margin-top:6px;white-space:nowrap">${bars}</div>`;
+      whyBox.innerHTML = `<b>Why this pick?</b> ${shown[shown.length - 1].why}`;
+    }
+
+    if (step >= sched.slices.length) {
+      const avgWt = (sched.procs.reduce((a, p) => a + p.wt, 0) / sched.procs.length).toFixed(2);
+      const avgTat = (sched.procs.reduce((a, p) => a + p.tat, 0) / sched.procs.length).toFixed(2);
+      const rows = sched.procs.map(p =>
+        `${p.id}: CT=${p.ct}, TAT=(${p.ct}−${p.at})=${p.tat}, WT=(${p.tat}−${p.bt})=${p.wt}`
+      ).join('<br>');
+      metricsBox.innerHTML = `<b>Step-by-Step Metrics (TAT = CT − AT, WT = TAT − BT)</b><br>
+        <span class="mono">${rows}</span><br>
+        <div class="cnt" style="margin-top:6px"><b>Average Waiting Time = ${avgWt} ms</b> · <b>Average Turnaround Time = ${avgTat} ms</b></div>`;
+      if (triedAlgos.size >= 2) done();
+    } else {
+      metricsBox.innerHTML = '<span class="muted">Complete all Gantt chart blocks to reveal the full Turnaround & Waiting Time breakdown.</span>';
+    }
+  }
+
+  function checkQuiz() {
+    const avgWt = +(sched.procs.reduce((a, p) => a + p.wt, 0) / sched.procs.length).toFixed(2);
+    const guess = parseFloat(quizIn.value);
+    if (isNaN(guess)) { quizOut.textContent = 'Enter a number first.'; return; }
+    if (Math.abs(guess - avgWt) <= 0.05) {
+      quizOut.innerHTML = ` <b style="color:green">Correct! (${avgWt} ms)</b>`;
+      done();
+    } else {
+      quizOut.innerHTML = ` <b style="color:crimson">Not quite (expected ${avgWt} ms). Remember WT = CT − AT − BT!</b>`;
+    }
+  }
+
+  paint();
+  const algoBtns = [
+    ['FCFS', 'FCFS'],
+    ['SJF', 'SJF (Non-Preemptive)'],
+    ['SRTF', 'SRTF (Preemptive)'],
+    ['RR', 'Round Robin'],
+    ['PRIO', 'Priority']
+  ].map(([code, label]) => h('button', {
+    class: 'btn ghost', type: 'button', onclick: () => {
+      algo = code;
+      triedAlgos.add(code);
+      qWrap.style.display = code === 'RR' ? 'block' : 'none';
+      resetSim();
+    }
+  }, label));
+
+  return h('div', null,
+    h('div', { class: 'btnrow' }, ...algoBtns),
+    qWrap,
+    tblBox,
+    ganttBox,
+    whyBox,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn', type: 'button', onclick: () => { if (step < sched.slices.length) step++; paint(); } }, 'Next Step →'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { step = sched.slices.length; paint(); } }, 'Finish Chart'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: resetSim }, 'Reset')
+    ),
+    h('div', { class: 'panel' },
+      h('b', null, 'Try It Yourself: '),
+      'Compute Avg Waiting Time (ms) for ', algo, ': ',
+      quizIn,
+      h('button', { class: 'btn ghost', type: 'button', onclick: checkQuiz }, 'Check'),
+      quizOut
+    ),
+    metricsBox,
+    h('p', { class: 'muted' }, 'Step through at least 2 scheduling algorithms (or pass the self-check) to finish the lab.')
+  );
+}
+
+function expAvgLab(done) {
+  const actuals = [6, 4, 6, 4, 13, 13, 13];
+  const tau0 = 10;
+  let moved = 0;
+  const info = h('div', { class: 'panel' });
+  const sl = h('input', {
+    type: 'range', min: 0, max: 1, step: 0.1, value: 0.5,
+    oninput: () => { moved++; paint(); if (moved >= 3) done(); }
+  });
+
+  function paint() {
+    const a = +sl.value;
+    let tau = tau0;
+    const rows = [`n=0: Initial guess τ₀ = <b>${tau0.toFixed(2)} ms</b>`];
+    actuals.forEach((tn, i) => {
+      const next = +(a * tn + (1 - a) * tau).toFixed(2);
+      rows.push(`n=${i + 1}: Actual t${i + 1}=${tn} ms → τ${i + 2} = ${a}(${tn}) + ${(1 - a).toFixed(1)}(${tau.toFixed(2)}) = <b>${next} ms</b>`);
+      tau = next;
+    });
+
+    const meaning = a === 0
+      ? '<b>α = 0:</b> Recent history is completely ignored; prediction stays frozen at τ₀.'
+      : a === 1
+        ? '<b>α = 1:</b> Past history is ignored; prediction simply copies the most recent burst tₙ.'
+        : a > 0.5
+          ? `<b>α = ${a}:</b> Weights recent bursts heavily (reacts fast to sudden spikes like 13 ms).`
+          : `<b>α = ${a}:</b> Smooths out short-term spikes by trusting long-term history more.`;
+
+    info.innerHTML = `<b>Smoothing Factor α = ${a.toFixed(1)}</b> · Formula: <code>τₙ₊₁ = α·tₙ + (1 − α)·τₙ</code><br>
+      <div class="cnt" style="margin:6px 0">${meaning}</div>
+      <span class="mono">${rows.join('<br>')}</span>`;
+  }
+
+  paint();
+  return h('div', null,
+    h('label', { class: 'mono' }, '← Trust past history (α = 0)   ·   Trust recent burst (α = 1) →', sl),
+    info,
+    h('p', { class: 'muted' }, 'Adjust α across at least 3 values to observe how SJF predicts future CPU bursts.')
+  );
+}
+
+/* ---------- lesson definition ---------- */
+registerLesson({
+  id: 6,
+  title: 'CPU Scheduling',
+  sub: 'How the short-term scheduler picks the next Ready process, preemptive vs non-preemptive algorithms, Gantt charts, and burst prediction.',
+  topics: ['CPU-I/O burst cycle & dispatcher', 'Scheduling criteria & formulas', 'FCFS, SJF, SRTF, Round Robin & Priority', 'MLFQ & multiprocessor affinity', 'Exponential averaging'],
+  sections: [
+    {
+      h: 'CPU-I/O Burst Cycle, Preemption & The Dispatcher',
+      p: [
+        'Processes alternate between bursts of CPU computation and bursts of waiting for I/O[cite: 38]. <b>CPU-bound</b> processes have a few long CPU bursts, while <b>I/O-bound</b> processes have many short CPU bursts[cite: 38].',
+        'Scheduling decisions happen when a process switches from: (1) Running → Waiting, (2) Running → Ready (interrupt), (3) Waiting → Ready (I/O done), or (4) Terminates[cite: 39]. If scheduling only occurs at (1) and (4), it is <b>non-preemptive</b> (cooperative); if it can interrupt a running process at (2) or (3), it is <b>preemptive</b>[cite: 39, 40].',
+        'Once the scheduler picks a process, the <b>dispatcher</b> gives it the CPU by performing a context switch, switching to user mode, and jumping to the saved PC[cite: 41]. The time this takes is <b>dispatch latency</b> (pure overhead)[cite: 41].'
+      ]
+    },
+    {
+      h: 'Scheduling Criteria & Exam Formulas',
+      p: [
+        'Good schedulers <b>maximize</b> CPU utilization (keep CPU busy) and throughput (jobs finished per second), while <b>minimizing</b> three time metrics[cite: 44]:'
+      ],
+      list: [
+        '<b>Turnaround Time (TAT):</b> total time from arrival to completion — <code>TAT = Completion Time (CT) − Arrival Time (AT)</code>[cite: 44].',
+        '<b>Waiting Time (WT):</b> total time spent sitting idle in the ready queue — <code>WT = TAT − Burst Time (BT)</code>[cite: 44].',
+        '<b>Response Time:</b> time from arrival until the <i>first</i> CPU response (crucial for interactive apps, distinct from completion time)[cite: 44].'
+      ],
+      callout: { kind: 'warn', label: 'Exam trap', text: 'Always subtract <b>Arrival Time (AT)</b>! Students frequently forget AT when calculating Turnaround Time and Waiting Time for staggered arrivals.' }
+    },
+    {
+      h: 'Core CPU Scheduling Algorithms',
+      p: [
+        'Each algorithm trades off simplicity, average waiting time, fairness, and overhead[cite: 68]:'
+      ],
+      list: [
+        '<b>FCFS (First-Come, First-Served):</b> non-preemptive FIFO queue[cite: 46]. Suffers from the <b>convoy effect</b> — short processes get stuck waiting behind one massive CPU-bound process[cite: 46].',
+        '<b>SJF (Shortest Job First) & SRTF (Shortest Remaining Time First):</b> provably optimal for minimum average waiting time[cite: 49, 53]. <b>SRTF</b> is the preemptive version: if a new arrival has a shorter remaining burst than the running process, it preempts immediately[cite: 53].',
+        '<b>Round Robin (RR):</b> preemptive time-sharing using a circular FIFO queue and a fixed <b>time quantum ($q$)</b>[cite: 54]. If $q$ is too large, RR degenerates into FCFS; if $q$ is too small, context-switch overhead ruins throughput[cite: 54].',
+        '<b>Priority Scheduling:</b> runs highest-priority process first[cite: 56]. Causes <b>starvation</b> (indefinite blocking) of low-priority jobs, solved via <b>aging</b> (gradually boosting priority the longer a process waits)[cite: 56].'
+      ],
+      callout: { kind: 'tip', label: 'Burst prediction', text: 'Because future CPU burst lengths aren’t known in advance, SJF estimates them via <b>exponential averaging</b>: $\\tau_{n+1} = \\alpha t_n + (1 - \\alpha)\\tau_n$, where $0 \\le \\alpha \\le 1$ controls how fast the estimate reacts to the latest burst $t_n$[cite: 49, 51].' }
+    },
+    {
+      h: 'Multilevel Queues & Multiprocessor Scheduling',
+      p: [
+        '<b>Multilevel Queue (MLQ)</b> partitions processes permanently into separate priority queues (e.g., system, interactive, batch)[cite: 60, 61]. <b>Multilevel Feedback Queue (MLFQ)</b> is the most flexible modern approach: processes move dynamically between queues — CPU hogs sink to lower queues with larger quantums, while I/O-bound and aging processes stay in or rise to high-priority queues[cite: 62, 63].',
+        'In <b>Symmetric Multiprocessing (SMP)</b>, each core schedules itself[cite: 65]. To avoid flushing warm CPU caches, OSes use <b>processor affinity</b> (<i>soft affinity</i> tries to keep a process on the same core; <i>hard affinity</i> locks it there)[cite: 65].'
+      ]
+    }
+  ],
+  acts: [
+    { key: 'gantt', title: 'Interactive Gantt Chart & Step-by-Step Solver', desc: 'Step through FCFS, SJF, SRTF, Round Robin, and Priority block-by-block and verify your Waiting Time math.', lab: ganttSolverLab },
+    { key: 'expavg', title: 'Exponential Averaging Burst Predictor', desc: 'Slide α between 0 and 1 to see how τₙ₊₁ tracks sudden spikes in CPU burst times.', lab: expAvgLab }
+  ]
+});/* ================= LESSON 7 : SYNCHRONIZATION TOOLS ================= */
+function raceMutexLab(done) {
+  let balance = 1000, useMutex = false, busy = false;
+  let didRace = false, didSafe = false;
+  const view = h('div', { class: 'panel' });
+  const log = h('div', { class: 'log' });
+  const say = (t, c) => log.prepend(h('div', { class: 'lg ' + (c || ''), html: t }));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const chk = () => { if (didRace && didSafe) done(); };
+
+  function paint(p1 = 'IDLE', p2 = 'IDLE', lockOwner = 'FREE') {
+    view.innerHTML = `<b>Shared Bank Balance:</b> <code>₱${balance}</code> · Protection: <b>${useMutex ? 'Mutex Lock ON' : 'Unprotected (Race Condition)'}</b> · Lock: <code>${lockOwner}</code><br>
+      <span class="mono">Thread A (+₱500 deposit): ${p1} | Thread B (−₱300 withdraw): ${p2}</span>`;
+  }
+
+  async function runSim() {
+    if (busy) return;
+    busy = true;
+    balance = 1000;
+    if (!useMutex) {
+      paint('Reading balance (1000)', 'IDLE');
+      say('<b>Thread A</b> enters critical section and reads <code>balance = 1000</code>.');
+      await wait(650);
+      paint('Holding regA = 1000 (PREEMPTED!)', 'Reading balance (1000)');
+      say('<b>Context Switch!</b> Before Thread A writes back, <b>Thread B</b> reads stale <code>balance = 1000</code>.', 't');
+      await wait(700);
+      balance = 1000 - 300;
+      paint('Waiting...', 'Wrote 700 & exited');
+      say('<b>Thread B</b> computes <code>1000 − 300 = 700</code> and writes <code>balance = 700</code>.');
+      await wait(700);
+      balance = 1000 + 500;
+      paint('Wrote 1500 & exited', 'Done');
+      say('<b>Race Condition Bug!</b> Thread A resumes with its stale <code>1000</code> and overwrites <code>balance = 1500</code>! Thread B’s −₱300 vanished (expected ₱1200).', 't');
+      didRace = true;
+    } else {
+      paint('acquire(lock) → ENTERED CS', 'acquire(lock) → BLOCKED', 'HELD BY A');
+      say('<b>Thread A</b> acquires <code>mutex</code>; <b>Thread B</b> blocks on <code>acquire()</code>.', 'ok');
+      await wait(650);
+      balance = 1000 + 500;
+      paint('Wrote 1500 → release(lock)', 'Waiting for lock...', 'HELD BY A');
+      say('<b>Thread A</b> updates <code>balance = 1500</code> and calls <code>release(lock)</code>.');
+      await wait(700);
+      paint('Done', 'acquire(lock) → ENTERED CS', 'HELD BY B');
+      say('<b>Thread B</b> acquires <code>mutex</code> and reads the fresh <code>balance = 1500</code>.', 'ok');
+      await wait(650);
+      balance = 1500 - 300;
+      paint('Done', 'Wrote 1200 → release(lock)', 'FREE');
+      say('<b>Consistent Result!</b> Thread B writes <code>balance = 1200</code>. Mutual exclusion preserved data integrity.', 'ok');
+      didSafe = true;
+    }
+    busy = false;
+    chk();
+  }
+
+  paint();
+  return h('div', null,
+    view,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn', type: 'button', onclick: () => { useMutex = false; runSim(); } }, 'Run WITHOUT Mutex (Trigger Race)'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { useMutex = true; runSim(); } }, 'Run WITH Mutex Lock')
+    ),
+    log,
+    h('p', { class: 'muted' }, 'Run both scenarios to see how interleaving corrupts shared state and how a mutex fixes it.')
+  );
+}
+
+function boundedBufferLab(done) {
+  const N = 4;
+  let empty = N, full = 0, mutex = 1, ops = 0;
+  const view = h('div', { class: 'panel' });
+  const log = h('div', { class: 'log' });
+  const say = (t, c) => log.prepend(h('div', { class: 'lg ' + (c || ''), html: t }));
+
+  function paint() {
+    const slots = Array.from({ length: N }, (_, i) => i < full ? '[ ITEM ]' : '[ .... ]').join(' ');
+    view.innerHTML = `<b>Bounded Buffer (Size N = ${N})</b><br>
+      <span class="mono">Buffer: ${slots}</span><br>
+      <span class="mono">Semaphores → <b>empty</b>: ${empty} | <b>full</b>: ${full} | <b>mutex</b>: ${mutex}</span>
+      <div class="mini"><span>Buffer Occupancy</span><div class="bar sm"><i style="width:${(full / N) * 100}%"></i></div></div>`;
+  }
+
+  function produce() {
+    if (empty === 0) {
+      say('<b>Producer Blocked!</b> <code>wait(empty)</code> saw <code>empty = 0</code> (buffer full). Producer sleeps until Consumer frees a slot.', 't');
+      return;
+    }
+    empty--; mutex = 0;
+    full++; mutex = 1; ops++;
+    say(`<b>Producer:</b> <code>wait(empty)</code> → <code>wait(mutex)</code> → inserted item → <code>signal(mutex)</code> → <code>signal(full)</code> (full=${full}, empty=${empty}).`, 'ok');
+    paint();
+    if (ops >= 4) done();
+  }
+
+  function consume() {
+    if (full === 0) {
+      say('<b>Consumer Blocked!</b> <code>wait(full)</code> saw <code>full = 0</code> (buffer empty). Consumer sleeps until Producer adds an item.', 't');
+      return;
+    }
+    full--; mutex = 0;
+    empty++; mutex = 1; ops++;
+    say(`<b>Consumer:</b> <code>wait(full)</code> → <code>wait(mutex)</code> → removed item → <code>signal(mutex)</code> → <code>signal(empty)</code> (full=${full}, empty=${empty}).`, 'ok');
+    paint();
+    if (ops >= 4) done();
+  }
+
+  paint();
+  return h('div', null,
+    view,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn', type: 'button', onclick: produce }, 'Producer: Produce Item'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: consume }, 'Consumer: Consume Item')
+    ),
+    log,
+    h('p', { class: 'muted' }, 'Produce and consume items (and test empty/full blocking) to finish the lab.')
+  );
+}
+
+/* ---------- lesson definition ---------- */
+registerLesson({
+  id: 7,
+  title: 'Synchronization Tools',
+  sub: 'Preventing race conditions in critical sections using Peterson’s solution, atomic hardware instructions, mutex locks, semaphores, and monitors.',
+  topics: ['Race conditions & critical section', 'Peterson’s solution & atomic hardware', 'Mutex locks & spinlocks', 'Semaphores & classic problems', 'Monitors, deadlock & starvation'],
+  sections: [
+    {
+      h: 'Race Conditions & The Critical-Section Problem',
+      p: [
+        'When multiple threads or processes read and write shared data concurrently, the final result depends on the exact timing of execution — a bug known as a <b>race condition</b>[cite: 161]. Think of two roommates editing the same shared grocery list at the exact same moment without telling each other: one person’s edit accidentally overwrites the other’s[cite: 161].',
+        'The segment of code that accesses shared resources is called the <b>critical section</b>[cite: 161]. Any valid protocol solving the critical-section problem must satisfy three strict rules[cite: 162]:'
+      ],
+      list: [
+        '<b>Mutual Exclusion:</b> at most one process can execute inside its critical section at a time[cite: 162].',
+        '<b>Progress:</b> if no one is in the critical section, only processes that actually want in can decide who goes next, and the decision cannot be postponed forever[cite: 162].',
+        '<b>Bounded Waiting:</b> there must be a finite limit on how many times other processes can enter the critical section after a process has requested entry[cite: 162].'
+      ]
+    },
+    {
+      h: 'Software & Hardware Synchronization',
+      p: [
+        '<b>Peterson’s Solution</b> is a classic software algorithm for two processes using shared <code>flag[2]</code> (intent) and <code>turn</code> (politeness) variables[cite: 163]. While theoretically sound, modern CPUs reorder memory instructions out of order, breaking pure software approaches[cite: 163].',
+        'Instead, modern processors provide uninterruptible <b>atomic hardware instructions</b>[cite: 164]: <code>TestAndSet()</code> (reads a boolean and sets it to <code>true</code> in one indivisible step) and <code>CompareAndSwap()</code> / CAS (updates a variable only if it still matches an expected value)[cite: 164].'
+      ]
+    },
+    {
+      h: 'Mutex Locks & Semaphores',
+      p: [
+        'A <b>mutex lock</b> is the simplest OS synchronization tool: a thread calls <code>acquire()</code> before entering a critical section and <code>release()</code> upon exiting[cite: 165]. If <code>acquire()</code> loops continuously checking the lock, it is a <b>spinlock</b> (busy waiting)[cite: 165]. Spinlocks waste CPU cycles on long waits, but avoid context-switch overhead on multicore systems when locks are held only briefly[cite: 165].',
+        'A <b>semaphore</b> is an integer variable accessed strictly via two atomic operations[cite: 166]: <code>wait()</code> (decrements; blocks the process in a waiting queue if value &lt; 0) and <code>signal()</code> (increments; wakes a blocked process if value ≤ 0)[cite: 166]. <b>Binary semaphores</b> (0 or 1) act like mutexes, while <b>counting semaphores</b> manage pools of multiple identical resources[cite: 166].'
+      ],
+      callout: { kind: 'warn', label: 'Exam trap', text: 'In the <b>Bounded-Buffer Problem</b>, the producer must call <code>wait(empty)</code> <i>before</i> <code>wait(mutex)</code>[cite: 168]. Reversing that order causes <b>deadlock</b> if the buffer is full while the producer holds <code>mutex</code>!' }
+    },
+    {
+      h: 'Classic Problems, Monitors & Deadlock',
+      p: [
+        'Beyond the <b>Bounded-Buffer</b> problem (<code>mutex = 1</code>, <code>empty = N</code>, <code>full = 0</code>), textbooks test synchronization using the <b>Readers-Writers Problem</b> (multiple concurrent readers allowed, but writers require exclusive access) and the <b>Dining-Philosophers Problem</b> (illustrating circular resource deadlock)[cite: 168, 169, 170].',
+        'Because raw semaphores are error-prone, high-level languages provide <b>Monitors</b> — abstract data types that automatically enforce mutual exclusion so only one thread is active inside the monitor at a time, using <b>condition variables</b> (<code>wait()</code> and <code>signal()</code>) to coordinate state[cite: 171].',
+        'Be careful to distinguish <b>Deadlock</b> (two or more processes permanently blocked waiting for each other’s held resources — zero progress) from <b>Starvation</b> (one low-priority process indefinitely skipped while others keep progressing)[cite: 172].'
+      ]
+    }
+  ],
+  acts: [
+    { key: 'racemutex', title: 'Race Condition vs. Mutex Simulator', desc: 'Watch interleaved threads corrupt a shared bank balance, then fix it with a mutex lock.', lab: raceMutexLab },
+    { key: 'buffer', title: 'Bounded-Buffer Semaphore Lab', desc: 'Step through Producer and Consumer semaphore operations (empty, full, mutex) on a 4-slot buffer.', lab: boundedBufferLab }
+  ]
+});/* ================= LESSON 8 : MAIN MEMORY ================= */
+function pagingTlbLab(done) {
+  const PAGE_SIZE = 1024; // 1 KB pages
+  const pageTable = [5, 2, 9, 1]; // Page 0->Frame 5, Page 1->Frame 2, Page 2->Frame 9, Page 3->Frame 1
+  const tlb = new Set([0, 2]); // Pages 0 and 2 cached in TLB
+  let stepIdx = 0, tested = 0;
+
+  const selAddr = h('select', { onchange: () => { stepIdx = 0; tested++; paint(); if (tested >= 2) done(); } },
+    h('option', { value: 2500 }, 'Logical Address 2500 (Page 2 — TLB Hit)'),
+    h('option', { value: 1200 }, 'Logical Address 1200 (Page 1 — TLB Miss)'),
+    h('option', { value: 512 }, 'Logical Address 512 (Page 0 — TLB Hit)'),
+    h('option', { value: 4500 }, 'Logical Address 4500 (Page 4 — Out of Bounds Trap!)')
+  );
+  const setupBox = h('div', { class: 'panel' });
+  const stepsBox = h('div', { class: 'panel' });
+
+  function paint() {
+    const la = +selAddr.value;
+    const p = Math.floor(la / PAGE_SIZE);
+    const d = la % PAGE_SIZE;
+    const valid = p >= 0 && p < pageTable.length;
+    const inTlb = valid && tlb.has(p);
+    const f = valid ? pageTable[p] : null;
+    const pa = valid ? f * PAGE_SIZE + d : null;
+
+    setupBox.innerHTML = `<b>Hardware Config:</b> Page Size = <code>1024 bytes (1 KB)</code> · TLB Cached Pages: <code>[0, 2]</code><br>
+      <span class="mono">Page Table: [ P0→Frame 5 | P1→Frame 2 | P2→Frame 9 | P3→Frame 1 ] (Valid pages: 0–3)</span>`;
+
+    const allSteps = [
+      `<b>Step 1 — Split Logical Address (${la}):</b> Page <code>p = floor(${la} / 1024) = ${p}</code>, Offset <code>d = ${la} mod 1024 = ${d}</code>`,
+      !valid
+        ? `<b>Step 2 — Bounds Check:</b> Page <code>${p}</code> exceeds limit (valid pages 0–3) → <b style="color:crimson">HARDWARE TRAP (Segmentation/Addressing Error)!</b>`
+        : inTlb
+          ? `<b>Step 2 — TLB Lookup:</b> <b style="color:green">TLB HIT!</b> Found <code>P${p} → Frame ${f}</code> immediately in associative hardware cache (1 memory access total).`
+          : `<b>Step 2 — TLB Lookup:</b> <b style="color:#b45309">TLB MISS!</b> Must read Page Table in RAM first → finds <code>P${p} → Frame ${f}</code> and caches it in TLB (2 memory accesses total).`,
+      valid
+        ? `<b>Step 3 — Physical Address:</b> Combine Frame <code>${f}</code> + Offset <code>${d}</code> → <code>(${f} × 1024) + ${d} = <b>${pa}</b></code> (Notice offset <code>${d}</code> never changes!).`
+        : `<b>Step 3 — Aborted:</b> OS terminates offending process for illegal memory reference.`
+    ];
+
+    stepsBox.innerHTML = stepIdx === 0
+      ? '<span class="muted">Click <b>Next Step</b> to trace MMU + TLB address translation step-by-step.</span>'
+      : allSteps.slice(0, stepIdx).join('<br>');
+
+    if (stepIdx >= allSteps.length) done();
+  }
+
+  paint();
+  return h('div', null,
+    h('label', { class: 'mono' }, 'Select CPU Logical Address: ', selAddr),
+    setupBox,
+    stepsBox,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn', type: 'button', onclick: () => { if (stepIdx < 3) stepIdx++; paint(); } }, 'Next Step →'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { stepIdx = 3; paint(); } }, 'Reveal Translation')
+    ),
+    h('p', { class: 'muted' }, 'Step through the MMU translation (try both a TLB hit and a TLB miss) to finish the lab.')
+  );
+}
+
+function allocFitLab(done) {
+  const holes = [100, 500, 200, 300, 600]; // KB
+  const reqs = [212, 417, 112, 426]; // KB
+  const tried = new Set();
+  const out = h('div', { class: 'panel' });
+
+  function run(strategy) {
+    tried.add(strategy);
+    const rem = [...holes];
+    const logRows = [];
+
+    reqs.forEach(req => {
+      let chosen = -1;
+      if (strategy === 'First-Fit') {
+        chosen = rem.findIndex(h => h >= req);
+      } else if (strategy === 'Best-Fit') {
+        let bestDiff = Infinity;
+        rem.forEach((h, i) => {
+          if (h >= req && (h - req) < bestDiff) { bestDiff = h - req; chosen = i; }
+        });
+      } else if (strategy === 'Worst-Fit') {
+        let worstDiff = -1;
+        rem.forEach((h, i) => {
+          if (h >= req && (h - req) > worstDiff) { worstDiff = h - req; chosen = i; }
+        });
+      }
+
+      if (chosen !== -1) {
+        const before = rem[chosen];
+        rem[chosen] -= req;
+        logRows.push(`Process (${req} KB) → placed in Hole #${chosen + 1} (${before} KB) → leftover hole: <b>${rem[chosen]} KB</b>`);
+      } else {
+        logRows.push(`Process (${req} KB) → <b style="color:crimson">MUST WAIT!</b> (Total free = ${rem.reduce((a, b) => a + b, 0)} KB, but no single hole ≥ ${req} KB → External Fragmentation!)`);
+      }
+    });
+
+    out.innerHTML = `<b>Strategy: ${strategy}</b> · Initial Free Holes: <code>[100, 500, 200, 300, 600] KB</code><br>
+      <span class="mono">${logRows.join('<br>')}</span><br>
+      <div class="cnt" style="margin-top:6px">Remaining Holes: <code>[${rem.join(', ')}] KB</code></div>`;
+    if (tried.size >= 3) done();
+  }
+
+  run('First-Fit');
+  return h('div', null,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn', type: 'button', onclick: () => run('First-Fit') }, 'First-Fit'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => run('Best-Fit') }, 'Best-Fit'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => run('Worst-Fit') }, 'Worst-Fit')
+    ),
+    out,
+    h('p', { class: 'muted' }, 'Compare First-Fit, Best-Fit, and Worst-Fit on the classic [212, 417, 112, 426] KB workload to finish.')
+  );
+}
+
+/* ---------- lesson definition ---------- */
+registerLesson({
+  id: 8,
+  title: 'Main Memory',
+  sub: 'Address binding, logical vs physical addresses, MMU hardware, contiguous allocation & fragmentation, paging, TLBs, and page tables.',
+  topics: ['Base/limit registers & address binding', 'Logical vs physical addresses (MMU)', 'Contiguous allocation & fragmentation', 'Paging & TLB hardware', 'Hierarchical, hashed & inverted page tables'],
+  sections: [
+    {
+      h: 'Hardware Protection & Address Binding',
+      p: [
+        'Because the CPU only executes instructions located in main memory (RAM), the OS must isolate processes from each other[cite: 175, 180]. Hardware enforces this using two privileged registers[cite: 179, 181]: the <b>Base (Relocation) Register</b> (smallest valid physical address) and the <b>Limit Register</b> (size of the valid range)[cite: 179]. Any user-mode address outside <code>[base, base + limit)</code> triggers a fatal trap to the OS[cite: 180].',
+        'Program addresses bind to physical RAM at one of three stages[cite: 183]: <b>Compile time</b> (fixed absolute code), <b>Load time</b> (relocatable code bound when loaded), or <b>Execution time</b> (bound dynamically on the fly by the hardware <b>Memory-Management Unit (MMU)</b> — the standard in modern OSes)[cite: 183, 184].',
+        'The CPU generates <b>logical (virtual) addresses</b>, which the MMU translates into real <b>physical addresses</b> seen by RAM[cite: 184].'
+      ]
+    },
+    {
+      h: 'Contiguous Allocation & Fragmentation',
+      p: [
+        'Early systems placed each process in one single contiguous block of RAM[cite: 189]. When choosing among free memory holes, OSes use <b>First-Fit</b> (first hole big enough — fastest), <b>Best-Fit</b> (smallest hole big enough — leaves tiny unusable slivers), or <b>Worst-Fit</b> (largest hole)[cite: 191].',
+        'Contiguous allocation suffers from <b>External Fragmentation</b>: enough total free RAM exists to load a process, but it is shattered into tiny non-contiguous holes[cite: 192]. Conversely, <b>Internal Fragmentation</b> occurs when allocated fixed-size blocks are slightly larger than requested, wasting unused bytes inside the partition[cite: 192].'
+      ]
+    },
+    {
+      h: 'Paging & The Translation Look-aside Buffer (TLB)',
+      p: [
+        '<b>Paging</b> eliminates external fragmentation by allowing a process’s physical memory to be non-contiguous[cite: 195]. Physical RAM is divided into fixed-size <b>frames</b>, and logical memory is divided into same-sized <b>pages</b>[cite: 196].',
+        'Every logical address splits into a <b>page number ($p$)</b> and a <b>page offset ($d$)</b>[cite: 196]. The MMU looks up $p$ in the process’s <b>page table</b> to get the physical <b>frame number ($f$)</b>, then appends the unchanged offset $d$[cite: 197].',
+        'Because the page table itself sits in RAM, a lookup would normally double memory access time[cite: 200]. Hardware solves this with the <b>Translation Look-aside Buffer (TLB)</b> — a small, ultra-fast associative cache storing recent $(p \\to f)$ mappings[cite: 201].'
+      ],
+      callout: { kind: 'tip', label: 'Exam trap', text: 'Paging eliminates <b>external</b> fragmentation completely, but still causes a small amount of <b>internal</b> fragmentation in the process’s very last page if it doesn’t fill the whole frame[cite: 195, 197].' }
+    },
+    {
+      h: 'Page Table Structures & Swapping',
+      p: [
+        'A single-level page table for a 32-bit or 64-bit address space consumes megabytes per process[cite: 206]. OSes shrink this overhead using[cite: 206]:'
+      ],
+      list: [
+        '<b>Hierarchical (Multi-Level) Paging:</b> pages the page table itself (e.g., two-level paging splits $p$ into outer $p_1$ and inner $p_2$)[cite: 207].',
+        '<b>Hashed Page Tables:</b> common for sparse 64-bit address spaces; hashes virtual page numbers into linked-list buckets[cite: 208].',
+        '<b>Inverted Page Tables:</b> keeps only <i>one</i> entry per physical RAM frame (storing <code>&lt;PID, page-number&gt;</code>), drastically saving RAM at the cost of slower table searches[cite: 209].'
+      ]
+    }
+  ],
+  acts: [
+    { key: 'paging', title: 'MMU & TLB Address Translator', desc: 'Step through page/offset splitting, TLB hits vs misses, and physical address calculation.', lab: pagingTlbLab },
+    { key: 'alloc', title: 'Contiguous Hole Allocation Simulator', desc: 'Test First-Fit, Best-Fit, and Worst-Fit and witness external fragmentation in action.', lab: allocFitLab }
+  ]
+});/* ================= LESSON 9 : VIRTUAL MEMORY ================= */
+const REF_STR = [7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1];
+
+function runPageRepl(algo, frameCount) {
+  const frames = [];
+  const fifoQueue = [];
+  const lastUsed = new Map();
+  const steps = [];
+  let faults = 0;
+
+  REF_STR.forEach((page, idx) => {
+    const hit = frames.includes(page);
+    let victim = null, why = '';
+
+    if (hit) {
+      why = `Page <b>${page}</b> is already in RAM → <b>HIT</b> (0 disk I/O).`;
+    } else {
+      faults++;
+      if (frames.length < frameCount) {
+        frames.push(page);
+        fifoQueue.push(page);
+        why = `Page <b>${page}</b> missing → <b>PAGE FAULT #${faults}</b>; loaded into free frame.`;
+      } else {
+        if (algo === 'FIFO') {
+          victim = fifoQueue.shift();
+          fifoQueue.push(page);
+          why = `<b>PAGE FAULT #${faults}</b>; evicted <b>${victim}</b> (oldest page in memory via FIFO).`;
+        } else if (algo === 'LRU') {
+          victim = frames.reduce((oldest, f) => lastUsed.get(f) < lastUsed.get(oldest) ? f : oldest, frames[0]);
+          why = `<b>PAGE FAULT #${faults}</b>; evicted <b>${victim}</b> (Least Recently Used — last referenced at step ${lastUsed.get(victim) + 1}).`;
+        } else if (algo === 'OPT') {
+          const future = REF_STR.slice(idx + 1);
+          victim = frames.reduce((furthest, f) => {
+            const nextF = future.indexOf(f) === -1 ? Infinity : future.indexOf(f);
+            const nextBest = future.indexOf(furthest) === -1 ? Infinity : future.indexOf(furthest);
+            return nextF > nextBest ? f : furthest;
+          }, frames[0]);
+          const dist = future.indexOf(victim);
+          why = `<b>PAGE FAULT #${faults}</b>; evicted <b>${victim}</b> (${dist === -1 ? 'never used again' : `not needed for ${dist + 1} steps`}).`;
+        }
+        frames[frames.indexOf(victim)] = page;
+      }
+    }
+    lastUsed.set(page, idx);
+    steps.push({ idx: idx + 1, page, hit, victim, snapshot: [...frames], faults, why });
+  });
+
+  return { steps, faults };
+}
+
+function pageReplLab(done) {
+  let algo = 'FIFO', frameCount = 3, step = 1;
+  let sim = runPageRepl(algo, frameCount);
+  const tried = new Set(['FIFO']);
+
+  const headBox = h('div', { class: 'panel' });
+  const frameBox = h('div', { class: 'panel' });
+  const whyBox = h('div', { class: 'panel' });
+  const slFrames = h('input', {
+    type: 'range', min: 3, max: 4, value: 3,
+    oninput: () => { frameCount = +slFrames.value; reset(); }
+  });
+
+  function reset() {
+    sim = runPageRepl(algo, frameCount);
+    step = 1;
+    paint();
+  }
+
+  function paint() {
+    const cur = sim.steps[step - 1];
+    headBox.innerHTML = `<b>Algorithm: ${algo}</b> · Physical Frames: <b>${frameCount}</b> · Progress: <b>${step}/${REF_STR.length}</b> · Faults so far: <b>${cur.faults}</b><br>
+      <span class="mono">Ref String: ${REF_STR.map((p, i) => i === step - 1 ? `[<b>${p}</b>]` : p).join(' ')}</span>`;
+
+    const slots = Array.from({ length: frameCount }, (_, i) => {
+      const val = cur.snapshot[i] !== undefined ? `Page ${cur.snapshot[i]}` : 'EMPTY';
+      return `<div style="display:inline-block;width:${96 / frameCount}%;border:1px solid currentColor;padding:6px;text-align:center;box-sizing:border-box;margin-right:1%">
+        <span class="muted">Frame ${i}</span><br><b>${val}</b></div>`;
+    }).join('');
+
+    frameBox.innerHTML = `<b>Physical Memory Frames</b><div style="margin-top:6px">${slots}</div>`;
+    whyBox.innerHTML = `<b>Step ${cur.idx} (Ref = ${cur.page}):</b> ${cur.why}` +
+      (step === REF_STR.length ? `<div class="cnt" style="margin-top:6px"><b>Final Total Page Faults (${algo}, ${frameCount} frames) = ${sim.faults}</b></div>` : '');
+
+    if (tried.size >= 2 && step >= 5) done();
+  }
+
+  paint();
+  return h('div', null,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn', type: 'button', onclick: () => { algo = 'FIFO'; tried.add('FIFO'); reset(); } }, 'FIFO'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { algo = 'LRU'; tried.add('LRU'); reset(); } }, 'LRU'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { algo = 'OPT'; tried.add('OPT'); reset(); } }, 'Optimal (OPT)')
+    ),
+    h('label', { class: 'mono' }, 'Frames (3 vs 4): ', slFrames),
+    headBox,
+    frameBox,
+    whyBox,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn', type: 'button', onclick: () => { if (step < REF_STR.length) step++; paint(); } }, 'Next Reference →'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { step = REF_STR.length; paint(); } }, 'Run All 20 Refs'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: reset }, 'Reset')
+    ),
+    h('p', { class: 'muted' }, 'Compare at least 2 replacement algorithms (notice 3 frames yields 15 faults in FIFO, 12 in LRU, and 9 in OPT!).')
+  );
+}
+
+function eatThrashLab(done) {
+  let stepIdx = 0, moved = 0;
+  const info = h('div', { class: 'panel' });
+  const stepsBox = h('div', { class: 'panel' });
+  const slP = h('input', {
+    type: 'range', min: 0, max: 0.01, step: 0.0005, value: 0.001,
+    oninput: () => { stepIdx = 0; moved++; paint(); if (moved >= 2) done(); }
+  });
+
+  function paint() {
+    const ma = 200; // 200 ns
+    const pfTime = 8000000; // 8 ms = 8,000,000 ns
+    const p = +slP.value;
+    const eat = (1 - p) * ma + p * pfTime;
+    const slowdown = (eat / ma).toFixed(1);
+    const thrashing = p >= 0.005;
+
+    info.innerHTML = `<b>Page Fault Probability p = ${(p * 100).toFixed(2)}%</b> (1 fault every ${p === 0 ? '∞' : Math.round(1 / p)} accesses)<br>
+      <span class="mono">Memory Access (ma) = 200 ns | Page Fault Service = 8 ms (8,000,000 ns)</span>
+      <div class="mini"><span>Effective Slowdown</span><div class="bar sm"><i style="width:${Math.min(100, (eat / 40000) * 100)}%"></i></div></div>
+      <div class="cnt" style="margin-top:6px">${thrashing
+        ? '<b style="color:crimson">THRASHING DANGER!</b> The CPU spends almost all its time waiting on disk page-ins/outs instead of executing code.'
+        : 'Healthy locality: low page-fault rate keeps Effective Access Time near RAM speed.'}</div>`;
+
+    const allSteps = [
+      `<b>Step 1 — EAT Formula:</b> <code>EAT = (1 − p) × ma + p × page_fault_time</code>`,
+      `<b>Step 2 — Plug in values:</b> <code>EAT = (1 − ${p}) × 200 ns + ${p} × 8,000,000 ns</code>`,
+      `<b>Step 3 — Compute terms:</b> <code>${((1 - p) * ma).toFixed(1)} ns + ${(p * pfTime).toFixed(0)} ns</code>`,
+      `<b>Step 4 — Effective Access Time:</b> <code><b>${eat.toFixed(1)} ns</b> (${(eat / 1000).toFixed(2)} µs)</code> → <b>${slowdown}× slower</b> than raw RAM!`
+    ];
+
+    stepsBox.innerHTML = stepIdx === 0
+      ? '<span class="muted">Click <b>Next Step</b> to calculate Effective Access Time (EAT) step-by-step.</span>'
+      : allSteps.slice(0, stepIdx).join('<br>');
+
+    if (stepIdx >= allSteps.length) done();
+  }
+
+  paint();
+  return h('div', null,
+    h('label', { class: 'mono' }, 'Page Fault Rate (p): ', slP),
+    info,
+    stepsBox,
+    h('div', { class: 'btnrow' },
+      h('button', { class: 'btn', type: 'button', onclick: () => { if (stepIdx < 4) stepIdx++; paint(); } }, 'Next Step →'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { stepIdx = 4; paint(); } }, 'Reveal Calculation')
+    ),
+    h('p', { class: 'muted' }, 'Calculate EAT step-by-step and adjust p to see how even a 0.1% fault rate causes a 40× slowdown.')
+  );
+}
+
+/* ---------- lesson definition ---------- */
+registerLesson({
+  id: 9,
+  title: 'Virtual Memory',
+  sub: 'Demand paging, handling page faults, Copy-on-Write fork(), page replacement algorithms (FIFO, LRU, OPT), and preventing thrashing.',
+  topics: ['Demand paging & page fault steps', 'Effective Access Time (EAT)', 'Copy-on-Write (COW)', 'FIFO, LRU & Optimal replacement', 'Frame allocation & thrashing'],
+  sections: [
+    {
+      h: 'Demand Paging & Handling a Page Fault',
+      p: [
+        '<b>Virtual memory</b> decouples a process’s huge logical address space from physical RAM, allowing programs larger than RAM to run while increasing multiprogramming[cite: 221]. With <b>demand paging</b> (a “lazy swapper”), pages are loaded into RAM <i>only</i> when referenced during execution[cite: 225].',
+        'Each page table entry has a <b>valid-invalid bit</b> (<code>v</code> = in RAM; <code>i</code> = invalid address or currently on disk)[cite: 225]. Accessing a page marked <code>i</code> triggers a <b>page fault</b> trap handled in six steps[cite: 225, 227]:'
+      ],
+      list: [
+        '<b>1. Trap to OS</b> and <b>2. Check validity</b> (terminate if illegal address; continue if valid page on disk)[cite: 227].',
+        '<b>3. Find a free frame</b> (or run a page-replacement algorithm if RAM is full)[cite: 227].',
+        '<b>4. Disk I/O:</b> read the missing page from backing store into the frame[cite: 227].',
+        '<b>5. Update page table</b> (set frame number and flip bit to <code>v</code>) and <b>6. Restart</b> the interrupted instruction[cite: 227].'
+      ],
+      callout: { kind: 'tip', label: 'Copy-on-Write (COW)', text: 'When <code>fork()</code> runs, parent and child initially share the same physical pages marked read-only (COW)[cite: 229]. The OS only duplicates a page in RAM when one of them actually writes to it — making <code>fork()</code> near-instant[cite: 229].' }
+    },
+    {
+      h: 'Effective Access Time (EAT) & The Dirty Bit',
+      p: [
+        'Because disk I/O takes milliseconds while RAM takes nanoseconds, even a tiny page-fault probability $p$ tanks performance[cite: 228]: $$\\text{EAT} = (1 - p) \\times \\text{ma} + p \\times \\text{page\\_fault\\_time}$$',
+        'When evicting a victim page during replacement, hardware checks the <b>modify (dirty) bit</b>[cite: 231, 233]. If the bit is <code>0</code> (clean), the page hasn’t changed since being read from disk and can simply be overwritten — cutting disk I/O in half[cite: 233].'
+      ]
+    },
+    {
+      h: 'Page Replacement Algorithms (FIFO, LRU, OPT)',
+      p: [
+        'When no free frames remain, the OS must pick a victim frame to evict[cite: 231]:'
+      ],
+      list: [
+        '<b>FIFO (First-In, First-Out):</b> evicts the oldest loaded page[cite: 234]. Simple, but suffers from <b>Belady’s Anomaly</b> — adding <i>more</i> physical frames can paradoxically cause <i>more</i> page faults![cite: 234]',
+        '<b>Optimal (OPT):</b> evicts the page that will not be used for the longest time in the future[cite: 238]. Guarantees minimum faults, but impossible to implement in real life (used as a benchmark)[cite: 238].',
+        '<b>LRU (Least Recently Used):</b> evicts the page untouched for the longest time in the past[cite: 236]. Approximates OPT well and never suffers from Belady’s Anomaly[cite: 236].'
+      ]
+    },
+    {
+      h: 'Frame Allocation & Thrashing',
+      p: [
+        'Frames are distributed across processes via <b>equal allocation</b> ($m/n$) or <b>proportional allocation</b> based on process size[cite: 242]. Under <b>global replacement</b>, a process can steal frames from lower-priority processes (higher throughput), whereas <b>local replacement</b> restricts eviction to the process’s own frames[cite: 243].',
+        'If a process lacks enough frames to hold its active <b>working set</b> (locality of reference), it immediately page-faults on every instruction — spending more time paging than executing[cite: 245, 246]. This collapse is called <b>thrashing</b>[cite: 245]. OSes prevent thrashing using the <b>Working-Set Model</b> (suspending processes if total frame demand $D > m$) or <b>Page-Fault Frequency (PFF)</b> bounds[cite: 246, 247].'
+      ],
+      callout: { kind: 'warn', label: 'Exam trap', text: 'During thrashing, CPU utilization plummets because everyone is waiting on disk I/O[cite: 245]. A naive scheduler sees low CPU usage and admits <i>even more</i> processes — making thrashing catastrophically worse![cite: 245]' }
+    }
+  ],
+  acts: [
+    { key: 'pagerepl', title: 'Page Replacement Visualizer (FIFO, LRU, OPT)', desc: 'Step through the classic 20-page reference string and watch frames, hits, and faults update live.', lab: pageReplLab },
+    { key: 'eat', title: 'Effective Access Time & Thrashing Calculator', desc: 'Solve EAT step-by-step and adjust page fault probability p to observe the thrashing cliff.', lab: eatThrashLab }
+  ]
+});/* ===== boot the workbook ===== */
+start();
+
+</script>
+</body>
+</html>
