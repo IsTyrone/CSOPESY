@@ -49,6 +49,8 @@ code{background:var(--mustard-s);border:1px solid rgba(30,30,30,.25);padding:1px
 .chip{font:600 11px var(--mono);border:1px solid rgba(30,30,30,.35);background:var(--card);padding:3px 9px;border-radius:99px}
 .lesson-status{display:inline-flex;align-items:center;gap:7px;font:600 12px var(--mono);margin-top:16px;padding:4px 10px;border:1px solid rgba(30,30,30,.3);border-radius:4px;background:#fff}
 .lesson-status.ok{background:var(--forest-s);border-color:var(--forest)}
+.read-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+.read-row .lesson-status{margin-top:0}
 .sec{margin-top:38px}
 .sec h2{font-size:clamp(23px,2.6vw,29px);margin-bottom:12px;padding-bottom:7px;border-bottom:1.5px solid rgba(30,30,30,.2)}
 .sec p{max-width:74ch}
@@ -277,8 +279,124 @@ function typesetMath(){
  else if(mathTries++<40){setTimeout(typesetMath,250);}
 }
 
+/* ---------- read aloud (Web Speech API) ---------- */
+let speaking=false,speechPaused=false,speechChunks=[],speechIdx=0,speechBtnEl=null,speechRestartEl=null,speechSession=0,speechVoice=null;
+const speechSupported=()=>'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+
+function cleanForSpeech(html){
+ const tmp=document.createElement('div');
+ tmp.innerHTML=html||'';
+ return (tmp.textContent||'')
+  .replace(/\$[^$]*\$/g,' ')
+  .replace(/[^\x00-\x7F]+/g,' ')
+  .replace(/\s+/g,' ')
+  .trim();
+}
+
+function chunkText(text,max){
+ max=max||180;
+ const raw=text.match(/[^.!?]+[.!?]+|\S[^.!?]*$/g)||[text];
+ const pieces=[];
+ raw.forEach(r=>{
+  let s=r.trim();if(!s)return;
+  while(s.length>max){
+   let cut=s.lastIndexOf(' ',max);
+   if(cut<=0)cut=max;
+   pieces.push(s.slice(0,cut).trim());
+   s=s.slice(cut).trim();
+  }
+  if(s)pieces.push(s);
+ });
+ const out=[];let buf='';
+ pieces.forEach(p=>{
+  if(!buf)buf=p;
+  else if((buf+' '+p).length<=max)buf+=' '+p;
+  else{out.push(buf);buf=p;}
+ });
+ if(buf)out.push(buf);
+ return out;
+}
+
+function buildSpeechChunks(d){
+ const chunks=[];
+ const add=t=>{const c=cleanForSpeech(t);if(c)chunks.push(...chunkText(c));};
+ add(d.title);add(d.sub);
+ (d.sections||[]).forEach(s=>{
+  add(s.h);
+  (s.p||[]).forEach(add);
+  (s.list||[]).forEach(add);
+  if(s.callout)add(s.callout.text);
+ });
+ return chunks;
+}
+
+function pickGirlVoice(){
+ const vs=(window.speechSynthesis.getVoices()||[]);
+ if(!vs.length)return null;
+ const en=vs.filter(v=>/^en/i.test(v.lang)||/english/i.test(v.name));
+ const pool=en.length?en:vs;
+ const female=/(female|woman|girl|samantha|victoria|karen|moira|tessa|fiona|zira|hazel|susan|aria|jenny|michelle|amy|emma|salli|joanna|kendra|kimberly|ivy|ruth|olivia|linda|heather|sonia|libby|natasha|clara|ava|allison|serena|nora|lisa|catherine|amber|ashley)/i;
+ const male=/\b(male|man|david|guy|mark|daniel|alex|fred|george|james|ryan|thomas|eric|christopher|brian|arthur|liam|andrew|oliver|matthew|justin|danny|aaron|albert|bruce)\b/i;
+ let girls=pool.filter(v=>female.test(v.name));
+ if(!girls.length)girls=pool.filter(v=>!male.test(v.name));
+ if(!girls.length)girls=pool;
+ return girls[Math.floor(Math.random()*girls.length)];
+}
+
+function updateSpeechUI(){
+ if(speechBtnEl)speechBtnEl.textContent=!speaking?'Read aloud':(speechPaused?'Resume':'Pause');
+ if(speechRestartEl)speechRestartEl.hidden=!speaking;
+}
+
+function stopSpeaking(){
+ speechSession++;
+ speaking=false;speechPaused=false;speechChunks=[];speechIdx=0;speechVoice=null;
+ if(speechSupported())window.speechSynthesis.cancel();
+ updateSpeechUI();
+}
+
+function speakNextChunk(session){
+ if(session!==speechSession||!speaking)return;
+ if(speechIdx>=speechChunks.length){stopSpeaking();return;}
+ if(!speechVoice)speechVoice=pickGirlVoice();
+ const u=new SpeechSynthesisUtterance(speechChunks[speechIdx++]);
+ if(speechVoice)u.voice=speechVoice;
+ u.rate=1;u.pitch=1.1;
+ u.onend=()=>speakNextChunk(session);
+ u.onerror=()=>{if(session===speechSession&&speaking&&!speechPaused)speakNextChunk(session);};
+ window.speechSynthesis.speak(u);
+}
+
+function startReading(d,keepVoice){
+ const chunks=buildSpeechChunks(d);
+ if(!chunks.length)return;
+ if(!keepVoice||!speechVoice)speechVoice=pickGirlVoice();
+ speechChunks=chunks;speechIdx=0;speaking=true;speechPaused=false;
+ window.speechSynthesis.cancel();
+ const session=++speechSession;
+ let started=false;
+ const begin=()=>{if(started||session!==speechSession)return;started=true;if(!speechVoice)speechVoice=pickGirlVoice();speakNextChunk(session);};
+ if(window.speechSynthesis.getVoices().length)setTimeout(begin,0);
+ else{
+  try{window.speechSynthesis.addEventListener('voiceschanged',begin,{once:true});}catch(e){}
+  setTimeout(begin,400);
+ }
+ updateSpeechUI();
+}
+
+function toggleReadAloud(d,btn){
+ speechBtnEl=btn;
+ if(!speaking){startReading(d,false);return;}
+ if(speechPaused){
+  speechPaused=false;window.speechSynthesis.resume();updateSpeechUI();
+ }else{
+  speechPaused=true;window.speechSynthesis.pause();updateSpeechUI();
+ }
+}
+
 function renderLesson(id){
  setActiveNav(id);
+ stopSpeaking();
  const main=$('#main');
  const d=LESSONS[id];
  if(!d){
@@ -297,7 +415,19 @@ function renderLesson(id){
   h('h1',null,d.title),
   h('p',{class:'lead'},d.sub),
   h('div',{class:'topics'},d.topics.map(t=>h('span',{class:'chip'},t))),
-  h('div',{class:'lesson-status'+(dn===tt&&tt?' ok':''),'data-id':id},dn===tt&&tt?`✓ All ${tt} labs complete`:`${dn} of ${tt} labs complete`),
+  (()=>{
+   const row=h('div',{class:'read-row'},
+    h('div',{class:'lesson-status'+(dn===tt&&tt?' ok':''),'data-id':id},dn===tt&&tt?`✓ All ${tt} labs complete`:`${dn} of ${tt} labs complete`));
+   if(speechSupported()){
+    const sb=h('button',{class:'btn ghost',type:'button',style:'font-size:12px;padding:6px 12px'},'Read aloud');
+    const rb=h('button',{class:'btn ghost',type:'button',style:'font-size:12px;padding:6px 12px',hidden:true},'Restart');
+    sb.addEventListener('click',()=>toggleReadAloud(d,sb));
+    rb.addEventListener('click',()=>startReading(d,true));
+    speechBtnEl=sb;speechRestartEl=rb;
+    row.append(sb,rb);
+   }
+   return row;
+  })(),
   ...d.sections.map(s=>h('section',{class:'sec'},
    h('h2',null,s.h),
    ...(s.p||[]).map(p=>h('p',{html:p})),
